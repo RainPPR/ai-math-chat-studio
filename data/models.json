@@ -216,30 +216,6 @@
     "thinkingLevel": "xhigh"
   },
   {
-    "id": "54725a4d-5a8f-40b1-8ca3-d25239a29faf",
-    "providerId": "p-google-fc62",
-    "providerType": "google",
-    "modelId": "gemini-flash-latest",
-    "displayName": "Gemini Flash Latest (Google)",
-    "thinkingLevel": "high"
-  },
-  {
-    "id": "b3906fe0-048b-4534-9d1c-72bf4025637e",
-    "providerId": "p-google-fc62",
-    "providerType": "google",
-    "modelId": "gemini-flash-lite-latest",
-    "displayName": "Gemini Flash Lite Latest (Google)",
-    "thinkingLevel": "high"
-  },
-  {
-    "id": "d3d587d2-59df-4dc8-b3ca-e19c63a6cd53",
-    "providerId": "p-google-fc62",
-    "providerType": "google",
-    "modelId": "gemini-robotics-er-2-preview",
-    "displayName": "Gemini Robotics ER 2 (Google)",
-    "thinkingLevel": "high"
-  },
-  {
     "id": "f557ecf3-eabb-44b8-a76b-ed8310805820",
     "providerId": "p-google-fc62",
     "providerType": "google",
