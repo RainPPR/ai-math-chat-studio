@@ -73,6 +73,13 @@
     "displayName": "Hy4-flash (AMD)"
   },
   {
+    "id": "ddf242d5-de92-458c-b1f9-fff16492ed7e",
+    "providerId": "86cc06ec-cc34-4762-9ac4-ab49e0026bc1",
+    "providerType": "openai-compatible",
+    "modelId": "Inkling-2-Mini",
+    "displayName": "inkling-2-mini (AMD)"
+  },
+  {
     "id": "f5ac07ee-6feb-4e92-bf52-28c00d1ed432",
     "providerId": "86cc06ec-cc34-4762-9ac4-ab49e0026bc1",
     "providerType": "openai-compatible",
@@ -116,54 +123,141 @@
     "reasoningEffort": "xhigh"
   },
   {
-    "id": "4cce3d2d-b094-4255-8027-b8e9819e7f69",
+    "id": "954ba213-14ca-4c8d-a47f-a77eac355f9c",
     "providerId": "5dc8fe51-6d1b-48c9-924b-2b642edfc40d",
     "providerType": "openai-compatible",
     "modelId": "deepseek-flash",
-    "displayName": "DeepSeek V4.1 Flash Max (Paid)",
-    "reasoningEffort": "max"
+    "displayName": "DeepSeek-V4.1-Flash (DSP)"
   },
   {
-    "id": "56c32e3d-24fb-4182-9d0b-3963065057ba",
-    "providerId": "5dc8fe51-6d1b-48c9-924b-2b642edfc40d",
-    "providerType": "openai-compatible",
-    "modelId": "deepseek-flash",
-    "displayName": "DeepSeek V4.1 Flash High (Paid)",
-    "reasoningEffort": "high"
-  },
-  {
-    "id": "759b19f7-b736-4f85-9b87-bb38449d0015",
+    "id": "e995f7c4-7348-45a1-802e-38b019a0fa1c",
     "providerId": "5dc8fe51-6d1b-48c9-924b-2b642edfc40d",
     "providerType": "openai-compatible",
     "modelId": "deepseek-v4-pro",
     "displayName": "DeepSeek-V4-Pro (DSP)"
   },
   {
-    "id": "878656d9-37e7-4236-98f1-599887df0c81",
+    "id": "9bd511e2-2312-4a03-89cf-1f5171e0e50b",
     "providerId": "a9042535-d764-44b3-8bf2-09bc24112796",
     "providerType": "openai-compatible",
     "modelId": "gemini-3.5-flash-lite",
-    "displayName": "Gemini 3.5 Flash Lite (GAISAPI)",
-    "reasoningEffort": "max",
-    "maxTokens": 65536
+    "displayName": "Gemini 3.5 Flash Lite (GAISAPI)"
   },
   {
-    "id": "275cd3b3-0796-4848-8b5e-72066ef9fa6b",
+    "id": "006ce30e-cdb7-403a-a41e-5e3da6515b10",
+    "providerId": "a9042535-d764-44b3-8bf2-09bc24112796",
+    "providerType": "openai-compatible",
+    "modelId": "gemini-3.5-flash-lite-search",
+    "displayName": "Gemini 3.5 Flash Lite (Search) (GAISAPI)"
+  },
+  {
+    "id": "b4fa21ae-d9ab-4838-b41f-4cea898e5dd0",
     "providerId": "a9042535-d764-44b3-8bf2-09bc24112796",
     "providerType": "openai-compatible",
     "modelId": "gemini-3.8-flash",
-    "displayName": "Gemini 3.8 Flash (GAISAPI)",
-    "reasoningEffort": "max",
-    "maxTokens": 65536
+    "displayName": "Gemini 3.8 Flash (GAISAPI)"
   },
   {
-    "id": "93e41033-0d06-41aa-a9ab-203c93014f93",
+    "id": "c4841d27-f6ab-4913-9740-139639b10e53",
+    "providerId": "a9042535-d764-44b3-8bf2-09bc24112796",
+    "providerType": "openai-compatible",
+    "modelId": "gemini-3.8-flash-search",
+    "displayName": "Gemini 3.8 Flash (Search) (GAISAPI)"
+  },
+  {
+    "id": "6785fad1-a323-4106-b11a-9bed56793e85",
     "providerId": "a9042535-d764-44b3-8bf2-09bc24112796",
     "providerType": "openai-compatible",
     "modelId": "gemini-4-hydrogen",
     "displayName": "Gemini 4 Hydrogen (GAISAPI)",
-    "reasoningEffort": "max",
-    "maxTokens": 1048576
+    "maxTokens": 1048576,
+    "reasoningEffort": "max"
+  },
+  {
+    "id": "3e41133c-95a6-4704-8fcf-739a09b43485",
+    "providerId": "a9042535-d764-44b3-8bf2-09bc24112796",
+    "providerType": "openai-compatible",
+    "modelId": "gemini-4-hydrogen-search",
+    "displayName": "Gemini 4 Hydrogen (Search) (GAISAPI)",
+    "maxTokens": 1048576,
+    "reasoningEffort": "max"
+  },
+  {
+    "id": "d3222894-1092-4cc9-84eb-9eed3531ce84",
+    "providerId": "a9042535-d764-44b3-8bf2-09bc24112796",
+    "providerType": "openai-compatible",
+    "modelId": "gemini-flash-latest",
+    "displayName": "Gemini Flash Latest (GAISAPI)"
+  },
+  {
+    "id": "e0604642-94d5-47e0-b64d-1bdf341a7031",
+    "providerId": "a9042535-d764-44b3-8bf2-09bc24112796",
+    "providerType": "openai-compatible",
+    "modelId": "gemini-flash-latest-search",
+    "displayName": "Gemini Flash Latest (Search) (GAISAPI)"
+  },
+  {
+    "id": "2ec99f30-5c53-4a87-bf63-06bed4345a04",
+    "providerId": "a9042535-d764-44b3-8bf2-09bc24112796",
+    "providerType": "openai-compatible",
+    "modelId": "gemini-flash-lite-latest",
+    "displayName": "Gemini Flash-Lite Latest (GAISAPI)"
+  },
+  {
+    "id": "ca90bfca-7445-42e9-87ef-d49e5b6bfd13",
+    "providerId": "a9042535-d764-44b3-8bf2-09bc24112796",
+    "providerType": "openai-compatible",
+    "modelId": "gemini-flash-lite-latest-search",
+    "displayName": "Gemini Flash-Lite Latest (Search) (GAISAPI)"
+  },
+  {
+    "id": "f837d63d-540c-4b14-952a-c910a17f5ae5",
+    "providerId": "a9042535-d764-44b3-8bf2-09bc24112796",
+    "providerType": "openai-compatible",
+    "modelId": "gemini-robotics-er-2-preview",
+    "displayName": "Gemini Robotics-ER 2 Preview (GAISAPI)"
+  },
+  {
+    "id": "00ca97d4-b5cf-41bd-b1a4-cd4d67006ca6",
+    "providerId": "a9042535-d764-44b3-8bf2-09bc24112796",
+    "providerType": "openai-compatible",
+    "modelId": "gemini-robotics-er-2-preview-search",
+    "displayName": "Gemini Robotics-ER 2 Preview (Search) (GAISAPI)"
+  },
+  {
+    "id": "ed386ff6-52e1-4110-a55a-0ca0b5185e9e",
+    "providerId": "a9042535-d764-44b3-8bf2-09bc24112796",
+    "providerType": "openai-compatible",
+    "modelId": "gemini-robotics-er-2-streaming-preview",
+    "displayName": "Gemini Robotics-ER 2 Streaming Preview (GAISAPI)"
+  },
+  {
+    "id": "fa842c66-5f58-43e2-9bd5-49dd94c05ef8",
+    "providerId": "a9042535-d764-44b3-8bf2-09bc24112796",
+    "providerType": "openai-compatible",
+    "modelId": "gemma-4-26b-a4b-it",
+    "displayName": "Gemma 4 26B A4B IT (GAISAPI)"
+  },
+  {
+    "id": "1ac1a9e5-61f1-4f09-a173-909c690dca30",
+    "providerId": "a9042535-d764-44b3-8bf2-09bc24112796",
+    "providerType": "openai-compatible",
+    "modelId": "gemma-4-26b-a4b-it-search",
+    "displayName": "Gemma 4 26B A4B IT (Search) (GAISAPI)"
+  },
+  {
+    "id": "d5abd70f-7cc7-4378-bb29-5fb80056cee8",
+    "providerId": "a9042535-d764-44b3-8bf2-09bc24112796",
+    "providerType": "openai-compatible",
+    "modelId": "gemma-4-31b-it",
+    "displayName": "Gemma 4 31B IT (GAISAPI)"
+  },
+  {
+    "id": "1e84021c-9d21-4642-8ca3-7c20d6807eb3",
+    "providerId": "a9042535-d764-44b3-8bf2-09bc24112796",
+    "providerType": "openai-compatible",
+    "modelId": "gemma-4-31b-it-search",
+    "displayName": "Gemma 4 31B IT (Search) (GAISAPI)"
   },
   {
     "id": "090f132d-1796-47d5-b6fa-32244e602e13",
@@ -213,7 +307,8 @@
     "providerType": "google",
     "modelId": "gemini-4-hydrogen",
     "displayName": "Gemini 4 Hydrogen (Google)",
-    "thinkingLevel": "xhigh"
+    "thinkingLevel": "xhigh",
+    "maxTokens": 1048576
   },
   {
     "id": "f557ecf3-eabb-44b8-a76b-ed8310805820",
@@ -234,14 +329,7 @@
     "thinkingLevel": "high"
   },
   {
-    "id": "20637bd7-0eb7-5414-9134-cfea03f36731",
-    "providerId": "p-kilo-gw",
-    "providerType": "openai-compatible",
-    "modelId": "apodex/apodex-1.1-mini:free",
-    "displayName": "Apodex: Apodex 1.1 Mini (Kilo)"
-  },
-  {
-    "id": "714a1e78-a431-41ce-a884-bf464851c5d3",
+    "id": "c75b5831-e119-4510-9caa-03afb1710fa9",
     "providerId": "p-kilo-gw",
     "providerType": "openai-compatible",
     "modelId": "baidu/ernie-5.5-flash-preview:free",
@@ -249,136 +337,57 @@
     "reasoningEffort": "high"
   },
   {
-    "id": "e2c6d1c5-44b3-5bcd-aa30-790edccdc2ed",
-    "providerId": "p-kilo-gw",
-    "providerType": "openai-compatible",
-    "modelId": "cohere/north-mini-code:free",
-    "displayName": "Cohere: North Mini Code (Kilo)"
-  },
-  {
-    "id": "0637ab32-20fe-5999-8fec-1aff621f4c6d",
-    "providerId": "p-kilo-gw",
-    "providerType": "openai-compatible",
-    "modelId": "dots-studio/dots-3-note-preview:free",
-    "displayName": "Dots Studio: Dots3-Note Preview (Kilo)"
-  },
-  {
-    "id": "96fd519d-0fa2-4b5f-ab49-e7aa6b1e7f47",
-    "providerId": "p-kilo-gw",
-    "providerType": "openai-compatible",
-    "modelId": "google/gemma-4-31b-it:free",
-    "displayName": "Google: Gemma 4 31B (Kilo) (KG)"
-  },
-  {
-    "id": "8a35fcb1-e29f-5176-8752-632cefb86721",
-    "providerId": "p-kilo-gw",
-    "providerType": "openai-compatible",
-    "modelId": "inclusionai/ling-3.0-flash-sante:free",
-    "displayName": "inclusionAI: Ling 3.0 Flash Sante (Kilo)"
-  },
-  {
-    "id": "977eefef-ffac-4d64-90b1-926eb0c913f6",
-    "providerId": "p-kilo-gw",
-    "providerType": "openai-compatible",
-    "modelId": "inclusionai/ling-3.1-flash",
-    "displayName": "inclusionAI: Ling 3.1 Flash (new) (Kilo) (KG)"
-  },
-  {
-    "id": "5e6958b4-ee89-4434-be95-47c8a6f418c5",
-    "providerId": "p-kilo-gw",
-    "providerType": "openai-compatible",
-    "modelId": "inclusionai/ling-3.1-flash-1019-free",
-    "displayName": "inclusionAI: Ling 3.1 Flash 1019 (Kilo) (KG)"
-  },
-  {
-    "id": "3fe82a50-1017-4af7-bd40-22e635cdd8d8",
-    "providerId": "p-kilo-gw",
-    "providerType": "openai-compatible",
-    "modelId": "inclusionai/ling-3.2-flash:free",
-    "displayName": "inclusionAI: Ling 3.2 Flash (Kilo) (KG)"
-  },
-  {
-    "id": "07c6c650-b7eb-529e-833e-f64c31733caf",
+    "id": "447b0260-b9da-4515-8934-fbf7e67b68ec",
     "providerId": "p-kilo-gw",
     "providerType": "openai-compatible",
     "modelId": "kilo-auto/free",
-    "displayName": "Auto Free (Kilo)"
+    "displayName": "Auto Free (Kilo) (KG)"
   },
   {
-    "id": "12012cba-e7fa-55b8-afee-2434e2a2e1ab",
-    "providerId": "p-kilo-gw",
-    "providerType": "openai-compatible",
-    "modelId": "liquid/lfm-2.5-2.6b:free",
-    "displayName": "LiquidAI: LFM2.5-2.6B (Kilo)"
-  },
-  {
-    "id": "71937162-0162-4524-9a3a-d192a2fb63d9",
+    "id": "72e779e9-4c4d-499b-9eca-f90f05103005",
     "providerId": "p-kilo-gw",
     "providerType": "openai-compatible",
     "modelId": "liquid/lfm-3-1.7b:free",
     "displayName": "LiquidAI: LFM3-1.7B (Kilo) (KG)"
   },
   {
-    "id": "01dd36c5-6ea7-4175-9009-99ee68864c54",
-    "providerId": "p-kilo-gw",
-    "providerType": "openai-compatible",
-    "modelId": "minimax/minimax-m3.1-flash:free",
-    "displayName": "MiniMax: MiniMax M3.1 Flash (Kilo) (KG)",
-    "reasoningEffort": "max"
-  },
-  {
-    "id": "cfcdca0f-3efd-5c17-9003-8d05a905ce00",
+    "id": "ad8da742-494c-42c8-bdb9-854a76f59d9b",
     "providerId": "p-kilo-gw",
     "providerType": "openai-compatible",
     "modelId": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
-    "displayName": "NVIDIA: Nemotron 3 Nano Omni (Kilo)"
+    "displayName": "NVIDIA: Nemotron 3 Nano Omni (Kilo) (KG)"
   },
   {
-    "id": "d63a257a-6bab-5b88-9418-46fad53210e1",
-    "providerId": "p-kilo-gw",
-    "providerType": "openai-compatible",
-    "modelId": "nvidia/nemotron-3-super-120b-a12b:free",
-    "displayName": "NVIDIA: Nemotron 3 Super (Kilo)",
-    "reasoningEffort": "medium"
-  },
-  {
-    "id": "2ef64470-af2c-5d73-ad83-9f3947ba9003",
+    "id": "ab81519c-368f-4568-b60f-cab90ac503a7",
     "providerId": "p-kilo-gw",
     "providerType": "openai-compatible",
     "modelId": "nvidia/nemotron-3-ultra-550b-a55b:free",
-    "displayName": "NVIDIA: Nemotron 3 Ultra (Kilo)",
+    "displayName": "NVIDIA: Nemotron 3 Ultra (Kilo) (KG)",
     "reasoningEffort": "high"
   },
   {
-    "id": "417ad047-ad35-5d82-a4c1-c0cb371a2da8",
-    "providerId": "p-kilo-gw",
-    "providerType": "openai-compatible",
-    "modelId": "nvidia/nemotron-3.5-content-safety:free",
-    "displayName": "NVIDIA: Nemotron 3.5 Content Safety (Kilo)"
-  },
-  {
-    "id": "b73bcb80-f456-54cb-9512-0abee644a874",
+    "id": "b6ba6861-dfa7-42e8-925d-746eb4e56413",
     "providerId": "p-kilo-gw",
     "providerType": "openai-compatible",
     "modelId": "nvidia/nemotron-3.5-lightning:free",
-    "displayName": "NVIDIA: Nemotron 3.5 Lightning (Kilo)"
+    "displayName": "NVIDIA: Nemotron 3.5 Lightning (Kilo) (KG)"
   },
   {
-    "id": "f2600781-332f-4948-9884-30b9cadccd8a",
+    "id": "98ee4fab-bb21-4126-90f6-698ff4271d48",
     "providerId": "p-kilo-gw",
     "providerType": "openai-compatible",
     "modelId": "nvidia/nemotron-3.5-super-vl:free",
     "displayName": "NVIDIA: Nemotron 3.5 Super VL (Kilo) (KG)"
   },
   {
-    "id": "14949368-d0cb-5c39-a1bd-8e78a0ef89fa",
+    "id": "bdaa9d78-e705-49fd-8665-4d2a060e7b47",
     "providerId": "p-kilo-gw",
     "providerType": "openai-compatible",
     "modelId": "openrouter/free",
-    "displayName": "OpenRouter Free Models Router (Kilo)"
+    "displayName": "OpenRouter Free Models Router (Kilo) (KG)"
   },
   {
-    "id": "1d89a382-39b9-4738-9591-c09ddf08d1c4",
+    "id": "8b1838e5-1116-4a1d-b552-4958e52bf71f",
     "providerId": "p-kilo-gw",
     "providerType": "openai-compatible",
     "modelId": "particle-ai/particle-1:free",
@@ -386,525 +395,27 @@
     "reasoningEffort": "max"
   },
   {
-    "id": "8ca867d4-19c8-53b3-ae7c-38a3f7c37d12",
-    "providerId": "p-kilo-gw",
-    "providerType": "openai-compatible",
-    "modelId": "poolside/laguna-s-2.1:free",
-    "displayName": "Poolside: Laguna S 2.1 (Kilo)"
-  },
-  {
-    "id": "a1600296-046e-5465-b8ff-9bd743cbb72c",
-    "providerId": "p-kilo-gw",
-    "providerType": "openai-compatible",
-    "modelId": "poolside/laguna-xs-2.1:free",
-    "displayName": "Poolside: Laguna XS 2.1 (Kilo)"
-  },
-  {
-    "id": "c440a031-c576-5cb4-abca-f75219d1a5a2",
-    "providerId": "p-kilo-gw",
-    "providerType": "openai-compatible",
-    "modelId": "qwen/qwen3.8-27b:free",
-    "displayName": "Qwen: Qwen3.8 27B (Kilo)",
-    "reasoningEffort": "xhigh"
-  },
-  {
-    "id": "855174a4-c900-42bc-bc19-2e10c86bd82b",
+    "id": "18e1ca38-f9f0-44cf-8ca4-ab669d432a80",
     "providerId": "p-kilo-gw",
     "providerType": "openai-compatible",
     "modelId": "recursive/flint-v1.0:free",
     "displayName": "Recursive: Flint (Kilo) (KG)"
   },
   {
-    "id": "8afd3533-fe48-4d3d-bdcf-6edcc9344c31",
+    "id": "b7d0a6da-5c37-4a17-8448-05eec73d7894",
     "providerId": "p-kilo-gw",
     "providerType": "openai-compatible",
     "modelId": "reflection/beam-free",
-    "displayName": "Reflection: Beam 1.0 (Kilo) (KG)",
+    "displayName": "Reflection: Beam 1.0 (Free) (Kilo) (KG)",
     "reasoningEffort": "max"
   },
   {
-    "id": "1f60e673-2de4-461e-939d-65211f4d8571",
-    "providerId": "p-kilo-gw",
-    "providerType": "openai-compatible",
-    "modelId": "stealth/crouton-alpha",
-    "displayName": "Crouton Alpha (Kilo) (KG)",
-    "reasoningEffort": "max"
-  },
-  {
-    "id": "c7935d10-0320-49e0-b31f-f27df31045a1",
+    "id": "79500592-493e-4abe-a33a-6d6ad05f5fb1",
     "providerId": "p-kilo-gw",
     "providerType": "openai-compatible",
     "modelId": "stealth/glyph-cluster",
-    "displayName": "Stealth: Glyph Cluster (Kilo) (KG)",
+    "displayName": "Glyph Cluster (Kilo) (KG)",
     "reasoningEffort": "xhigh"
-  },
-  {
-    "id": "63679ae9-09eb-5ebd-ab59-dd2d218c0437",
-    "providerId": "p-kilo-gw",
-    "providerType": "openai-compatible",
-    "modelId": "stealth/space-bunny-alpha",
-    "displayName": "Space Bunny Alpha (retires Oct 5) (Kilo)",
-    "reasoningEffort": "max"
-  },
-  {
-    "id": "c93e0a30-0931-543b-bb9b-d7c020d6b0b3",
-    "providerId": "p-kilo-gw",
-    "providerType": "openai-compatible",
-    "modelId": "stepfun/step-3.7-flash:free",
-    "displayName": "StepFun: Step 3.7 Flash (Kilo)",
-    "reasoningEffort": "high"
-  },
-  {
-    "id": "30e895d2-e035-4ead-bd1e-2ac55123b5ad",
-    "providerId": "p-kilo-gw",
-    "providerType": "openai-compatible",
-    "modelId": "stepfun/step-5-preview-free",
-    "displayName": "StepFun: Step 5 Preview (Kilo) (KG)",
-    "reasoningEffort": "high"
-  },
-  {
-    "id": "05535bc9-224b-40e8-b392-54575c629690",
-    "providerId": "p-kilo-gw",
-    "providerType": "openai-compatible",
-    "modelId": "thinkingmachines/inkling-2-small:free",
-    "displayName": "Thinking Machines: Inkling 2 Small (Kilo) (KG)",
-    "reasoningEffort": "max"
-  },
-  {
-    "id": "6d6f127e-92a5-5f2f-8930-22c9fef57e82",
-    "providerId": "p-kilo-gw",
-    "providerType": "openai-compatible",
-    "modelId": "thinkingmachines/inkling-small:free",
-    "displayName": "Thinking Machines: Inkling Small (Kilo)",
-    "reasoningEffort": "max"
-  },
-  {
-    "id": "30b56bb0-720a-409f-bf09-cd710acf0925",
-    "providerId": "p-kilo-gw",
-    "providerType": "openai-compatible",
-    "modelId": "thinkingmachines/inkling:free",
-    "displayName": "Thinking Machines: Inkling (Kilo) (KG)",
-    "reasoningEffort": "max"
-  },
-  {
-    "id": "57463924-b1a7-4125-bc1c-2043daf70d98",
-    "providerId": "p-kilo-gw",
-    "providerType": "openai-compatible",
-    "modelId": "xingchen-agi/xing4.0-29b-a4b:free",
-    "displayName": "XingChen: Xing4.0 29B A4B (Kilo) (KG)"
-  },
-  {
-    "id": "a993277d-7466-4ae9-b6db-9e248c824ff3",
-    "providerId": "d687d0d8-349b-4114-81ad-29e752bd49a1",
-    "providerType": "openai-compatible",
-    "modelId": "claude-haiku-5-5",
-    "displayName": "Claude Haiku 5.5 (LF)"
-  },
-  {
-    "id": "142e4cc3-b3aa-47e2-bb52-e375bddefc7d",
-    "providerId": "d687d0d8-349b-4114-81ad-29e752bd49a1",
-    "providerType": "openai-compatible",
-    "modelId": "claude-opus-4.6",
-    "displayName": "Claude Opus 4.6 (LF)"
-  },
-  {
-    "id": "04aec796-a6f4-4743-924f-e0c651601d4e",
-    "providerId": "d687d0d8-349b-4114-81ad-29e752bd49a1",
-    "providerType": "openai-compatible",
-    "modelId": "claude-sonnet-4.6",
-    "displayName": "Claude Sonnet 4.6 (LF)"
-  },
-  {
-    "id": "c35a3a9c-4112-4676-bcc9-be37b132fd6e",
-    "providerId": "d687d0d8-349b-4114-81ad-29e752bd49a1",
-    "providerType": "openai-compatible",
-    "modelId": "deepseek-v3.2",
-    "displayName": "DeepSeek V3.2 (LF)"
-  },
-  {
-    "id": "bedf736f-d6a1-495a-a960-9121e0b861c6",
-    "providerId": "d687d0d8-349b-4114-81ad-29e752bd49a1",
-    "providerType": "openai-compatible",
-    "modelId": "deepseek-v4-pro-0813",
-    "displayName": "DeepSeek V4 Pro 0813 (LF)"
-  },
-  {
-    "id": "4740a6bc-1677-5955-8ae2-a9ddd28bf15a",
-    "providerId": "d687d0d8-349b-4114-81ad-29e752bd49a1",
-    "providerType": "openai-compatible",
-    "modelId": "deepseek-v4.1-flash",
-    "displayName": "Deepseek v4.1 Flash (LogFare)"
-  },
-  {
-    "id": "8f1d7359-ec96-4365-9bac-fd119f5665e8",
-    "providerId": "d687d0d8-349b-4114-81ad-29e752bd49a1",
-    "providerType": "openai-compatible",
-    "modelId": "deepseek-v4.1-flash-1017",
-    "displayName": "DeepSeek v4.1 Flash (1017) (LF)"
-  },
-  {
-    "id": "f3a8ddca-0532-4d5a-9185-d871b0d59350",
-    "providerId": "d687d0d8-349b-4114-81ad-29e752bd49a1",
-    "providerType": "openai-compatible",
-    "modelId": "deepseek-v4.1-flash-Jailbreak",
-    "displayName": "DeepSeek V4.1 Flash Jailbreak (LF)"
-  },
-  {
-    "id": "43910c47-9329-437f-a504-a2f57e8d5d3c",
-    "providerId": "d687d0d8-349b-4114-81ad-29e752bd49a1",
-    "providerType": "openai-compatible",
-    "modelId": "economy/deepseek-v4.1-flash",
-    "displayName": "DeepSeek V4.1 Flash (Economy) (LF)"
-  },
-  {
-    "id": "59f40250-dfca-4cc8-8ac9-9d79d08ce89c",
-    "providerId": "d687d0d8-349b-4114-81ad-29e752bd49a1",
-    "providerType": "openai-compatible",
-    "modelId": "ernie-5.5-flash-preview",
-    "displayName": "ERNIE-5.5-Flash-Preview (LF)"
-  },
-  {
-    "id": "b8523775-a813-53e8-a05a-dc2913a445d3",
-    "providerId": "d687d0d8-349b-4114-81ad-29e752bd49a1",
-    "providerType": "openai-compatible",
-    "modelId": "gemma-4-26b",
-    "displayName": "Gemma 4 26B (LogFare)"
-  },
-  {
-    "id": "8f8b0ff1-e225-44ec-9e5e-368e6532fb0f",
-    "providerId": "d687d0d8-349b-4114-81ad-29e752bd49a1",
-    "providerType": "openai-compatible",
-    "modelId": "gemma-4-31b",
-    "displayName": "Gemma 4 31B (LF)"
-  },
-  {
-    "id": "d396123f-caac-48df-824d-d25143ebca98",
-    "providerId": "d687d0d8-349b-4114-81ad-29e752bd49a1",
-    "providerType": "openai-compatible",
-    "modelId": "gemma-4-31b-it",
-    "displayName": "Gemma 4 31b IT (LF)"
-  },
-  {
-    "id": "11475f8d-1630-4624-bd32-686f086c0a43",
-    "providerId": "d687d0d8-349b-4114-81ad-29e752bd49a1",
-    "providerType": "openai-compatible",
-    "modelId": "glm-5",
-    "displayName": "GLM 5 (LF)"
-  },
-  {
-    "id": "e552dd2f-57f6-4d69-ba19-184950a68f14",
-    "providerId": "d687d0d8-349b-4114-81ad-29e752bd49a1",
-    "providerType": "openai-compatible",
-    "modelId": "glm-5.2",
-    "displayName": "GLM 5.2 (LF)"
-  },
-  {
-    "id": "683956b2-a6fc-415c-8b57-6fdf31ec31c8",
-    "providerId": "d687d0d8-349b-4114-81ad-29e752bd49a1",
-    "providerType": "openai-compatible",
-    "modelId": "glm-5.3",
-    "displayName": "GLM 5.3 (LF)"
-  },
-  {
-    "id": "621ac929-db75-4b8c-832d-5902a9d18c29",
-    "providerId": "d687d0d8-349b-4114-81ad-29e752bd49a1",
-    "providerType": "openai-compatible",
-    "modelId": "glm-5.3-flash",
-    "displayName": "GLM 5.3 Flash (LF)"
-  },
-  {
-    "id": "1ab96db1-2a1e-482d-bbc1-dcad3724cb0b",
-    "providerId": "d687d0d8-349b-4114-81ad-29e752bd49a1",
-    "providerType": "openai-compatible",
-    "modelId": "gpt-4.1",
-    "displayName": "GPT 4.1 (LF)"
-  },
-  {
-    "id": "7b9000a6-27e5-4d40-9ca8-a0ec211690e9",
-    "providerId": "d687d0d8-349b-4114-81ad-29e752bd49a1",
-    "providerType": "openai-compatible",
-    "modelId": "gpt-4.1-nano",
-    "displayName": "GPT 4.1 Nano (LF)"
-  },
-  {
-    "id": "d529ca8e-b632-4147-8018-ea05ef31c336",
-    "providerId": "d687d0d8-349b-4114-81ad-29e752bd49a1",
-    "providerType": "openai-compatible",
-    "modelId": "gpt-4o",
-    "displayName": "GPT 4o (LF)"
-  },
-  {
-    "id": "e522efd1-3a91-464d-89d5-18da17a38344",
-    "providerId": "d687d0d8-349b-4114-81ad-29e752bd49a1",
-    "providerType": "openai-compatible",
-    "modelId": "gpt-4o-mini",
-    "displayName": "GPT 4o Mini (LF)"
-  },
-  {
-    "id": "9bbb539b-f585-4f6e-aa20-80bb84132706",
-    "providerId": "d687d0d8-349b-4114-81ad-29e752bd49a1",
-    "providerType": "openai-compatible",
-    "modelId": "gpt-5-chat",
-    "displayName": "GPT-5 Chat (LF)"
-  },
-  {
-    "id": "d979bfff-baac-4529-b07b-6f8581cf9067",
-    "providerId": "d687d0d8-349b-4114-81ad-29e752bd49a1",
-    "providerType": "openai-compatible",
-    "modelId": "gpt-5-chat-2",
-    "displayName": "GPT 5 Chat 2 (LF)"
-  },
-  {
-    "id": "382fe809-08d2-4eeb-b765-f27bc16b4c01",
-    "providerId": "d687d0d8-349b-4114-81ad-29e752bd49a1",
-    "providerType": "openai-compatible",
-    "modelId": "gpt-5-kiara",
-    "displayName": "GPT 5 Kiara (LF)"
-  },
-  {
-    "id": "927e7349-ac5e-4b86-bc02-161ac2ca5e00",
-    "providerId": "d687d0d8-349b-4114-81ad-29e752bd49a1",
-    "providerType": "openai-compatible",
-    "modelId": "gpt-5-mini",
-    "displayName": "GPT 5 Mini (LF)"
-  },
-  {
-    "id": "a1dc6019-4302-4e8e-810b-cae97f4249bd",
-    "providerId": "d687d0d8-349b-4114-81ad-29e752bd49a1",
-    "providerType": "openai-compatible",
-    "modelId": "gpt-5-nano",
-    "displayName": "GPT 5 Nano (LF)"
-  },
-  {
-    "id": "c5c76010-a143-43e2-9a4f-f7ba813cd0a3",
-    "providerId": "d687d0d8-349b-4114-81ad-29e752bd49a1",
-    "providerType": "openai-compatible",
-    "modelId": "gpt-5.2_critique",
-    "displayName": "GPT 5.2 Critique (LF)"
-  },
-  {
-    "id": "23af8e74-c4b3-45f8-8a7b-a3dc7dc2763d",
-    "providerId": "d687d0d8-349b-4114-81ad-29e752bd49a1",
-    "providerType": "openai-compatible",
-    "modelId": "gpt-5.2-chat",
-    "displayName": "GPT 5.2 Chat (LF)"
-  },
-  {
-    "id": "a59baa81-41f5-44dd-8733-36b94ed6b637",
-    "providerId": "d687d0d8-349b-4114-81ad-29e752bd49a1",
-    "providerType": "openai-compatible",
-    "modelId": "gpt-5.4-mini-kb-curate",
-    "displayName": "GPT 5.4 Mini Kb Curate (LF)"
-  },
-  {
-    "id": "58778320-a991-4b9f-8f18-d5d7e5451e71",
-    "providerId": "d687d0d8-349b-4114-81ad-29e752bd49a1",
-    "providerType": "openai-compatible",
-    "modelId": "gpt-6.1-terra",
-    "displayName": "GPT-6.1 Terra (LF)"
-  },
-  {
-    "id": "f4d52ab1-791a-426a-8dff-042211a42c30",
-    "providerId": "d687d0d8-349b-4114-81ad-29e752bd49a1",
-    "providerType": "openai-compatible",
-    "modelId": "gpt-6.2-astra",
-    "displayName": "GPT 6.2 Astra (LF)"
-  },
-  {
-    "id": "19a500f4-c2d3-4917-af3f-a2ddad3f9d09",
-    "providerId": "d687d0d8-349b-4114-81ad-29e752bd49a1",
-    "providerType": "openai-compatible",
-    "modelId": "gpt-chat-latest",
-    "displayName": "GPT Chat Latest (LF)"
-  },
-  {
-    "id": "63621718-4723-4fea-8636-59d57ca2fde3",
-    "providerId": "d687d0d8-349b-4114-81ad-29e752bd49a1",
-    "providerType": "openai-compatible",
-    "modelId": "gpt-oss-120b",
-    "displayName": "GPT OSS 120B (LF)"
-  },
-  {
-    "id": "c9fd619b-10f3-4be6-a33f-e1675fe0b926",
-    "providerId": "d687d0d8-349b-4114-81ad-29e752bd49a1",
-    "providerType": "openai-compatible",
-    "modelId": "grok-4.6",
-    "displayName": "Grok 4.6 (LF)"
-  },
-  {
-    "id": "c7636f0b-7735-44a3-86b4-db117bfc7b97",
-    "providerId": "d687d0d8-349b-4114-81ad-29e752bd49a1",
-    "providerType": "openai-compatible",
-    "modelId": "kimi-k2-thinking",
-    "displayName": "Kimi K2 Thinking (LF)"
-  },
-  {
-    "id": "a5fe04b2-6df6-44a5-88ab-11f81e97697f",
-    "providerId": "d687d0d8-349b-4114-81ad-29e752bd49a1",
-    "providerType": "openai-compatible",
-    "modelId": "kimi-k2.5",
-    "displayName": "Kimi K2.5 (LF)"
-  },
-  {
-    "id": "0cf5856f-e06b-48e6-b14c-a2f3fc0d0739",
-    "providerId": "d687d0d8-349b-4114-81ad-29e752bd49a1",
-    "providerType": "openai-compatible",
-    "modelId": "kimi-k2.6",
-    "displayName": "Kimi K2.6 (LF)"
-  },
-  {
-    "id": "c35d241d-fbe4-40c1-861e-0053dbda8add",
-    "providerId": "d687d0d8-349b-4114-81ad-29e752bd49a1",
-    "providerType": "openai-compatible",
-    "modelId": "kimi-k2.7-code",
-    "displayName": "Kimi K2.7 Code (LF)"
-  },
-  {
-    "id": "8ce4d2a1-c5c9-490e-bcab-f146b1a41e50",
-    "providerId": "d687d0d8-349b-4114-81ad-29e752bd49a1",
-    "providerType": "openai-compatible",
-    "modelId": "kimi-k3.1-pro",
-    "displayName": "Kimi K3.1 Pro (LF)"
-  },
-  {
-    "id": "1abe6765-b67e-5a58-bfef-23b78ae8c91b",
-    "providerId": "d687d0d8-349b-4114-81ad-29e752bd49a1",
-    "providerType": "openai-compatible",
-    "modelId": "ling-3.0-flash-vl",
-    "displayName": "Ling 3.0 Flash VL (LogFare)"
-  },
-  {
-    "id": "4f8ed2e1-bf74-5b93-9568-215df207fa0d",
-    "providerId": "d687d0d8-349b-4114-81ad-29e752bd49a1",
-    "providerType": "openai-compatible",
-    "modelId": "logfare/auto",
-    "displayName": "Logfare Auto (LogFare)"
-  },
-  {
-    "id": "dbd5bea4-7aeb-46f9-9401-629e5c56f2be",
-    "providerId": "d687d0d8-349b-4114-81ad-29e752bd49a1",
-    "providerType": "openai-compatible",
-    "modelId": "mimo-v2.6-flash",
-    "displayName": "MiMo V2.6 Flash (LF)"
-  },
-  {
-    "id": "cf1e00c1-5e35-4ae7-b818-e2cb5d187e1c",
-    "providerId": "d687d0d8-349b-4114-81ad-29e752bd49a1",
-    "providerType": "openai-compatible",
-    "modelId": "minimax-m3.1-flash",
-    "displayName": "MiniMax M3.1 Flash (LF)"
-  },
-  {
-    "id": "6a3c484a-846b-4958-94ba-0c1e4299c587",
-    "providerId": "d687d0d8-349b-4114-81ad-29e752bd49a1",
-    "providerType": "openai-compatible",
-    "modelId": "noctis-auto",
-    "displayName": "Noctis Auto (LF)"
-  },
-  {
-    "id": "848d4d33-b982-4eea-a0ea-3285cf515ec5",
-    "providerId": "d687d0d8-349b-4114-81ad-29e752bd49a1",
-    "providerType": "openai-compatible",
-    "modelId": "noctis-auto-paid",
-    "displayName": "Noctis Auto Paid (LF)"
-  },
-  {
-    "id": "dd1f181b-0db5-4b71-9e44-f180f9bcc1ef",
-    "providerId": "d687d0d8-349b-4114-81ad-29e752bd49a1",
-    "providerType": "openai-compatible",
-    "modelId": "obi2",
-    "displayName": "Obi 2 (LF)"
-  },
-  {
-    "id": "f8444598-1861-4ba8-a01e-53c38ad8075d",
-    "providerId": "d687d0d8-349b-4114-81ad-29e752bd49a1",
-    "providerType": "openai-compatible",
-    "modelId": "openai/gpt-6-luna",
-    "displayName": "GPT-6 Luna (LF)"
-  },
-  {
-    "id": "e193beee-0f6c-59e6-830f-ddf4d6e9aed8",
-    "providerId": "d687d0d8-349b-4114-81ad-29e752bd49a1",
-    "providerType": "openai-compatible",
-    "modelId": "qwen-3.8-27b",
-    "displayName": "Qwen 3.8 27b (LogFare)"
-  },
-  {
-    "id": "62dbbbbd-bd65-42a9-8bfc-c8317eb8d345",
-    "providerId": "d687d0d8-349b-4114-81ad-29e752bd49a1",
-    "providerType": "openai-compatible",
-    "modelId": "qwen-3.8-flash-next",
-    "displayName": "Qwen 3.8 Flash Next (LF)"
-  },
-  {
-    "id": "ccfb8fc3-9380-41b2-b23a-4e22cf7358f5",
-    "providerId": "d687d0d8-349b-4114-81ad-29e752bd49a1",
-    "providerType": "openai-compatible",
-    "modelId": "qwen4-max",
-    "displayName": "Qwen4 Max (LF)"
-  },
-  {
-    "id": "b13f9191-a373-501d-b034-c47d50d41fc4",
-    "providerId": "d687d0d8-349b-4114-81ad-29e752bd49a1",
-    "providerType": "openai-compatible",
-    "modelId": "space-bunny-alpha",
-    "displayName": "Space Bunny Alpha (LogFare)"
-  },
-  {
-    "id": "321cec19-2dd0-46a4-90bf-2dabc59bde59",
-    "providerId": "d687d0d8-349b-4114-81ad-29e752bd49a1",
-    "providerType": "openai-compatible",
-    "modelId": "stealth/autistic-parrot",
-    "displayName": "Autistic Parrot (Stealth) (LF)"
-  },
-  {
-    "id": "32d8c566-709d-496f-ad31-c959a301af6b",
-    "providerId": "d687d0d8-349b-4114-81ad-29e752bd49a1",
-    "providerType": "openai-compatible",
-    "modelId": "stealth/funfly",
-    "displayName": "Funfly (stealth) (LF)"
-  },
-  {
-    "id": "fcc72431-dfaa-4707-a3f6-0648a71324cd",
-    "providerId": "d687d0d8-349b-4114-81ad-29e752bd49a1",
-    "providerType": "openai-compatible",
-    "modelId": "stealth/happiestleaf",
-    "displayName": "Happiest Leaf (Stealth) (LF)"
-  },
-  {
-    "id": "9d22b7e6-3168-4137-9cc8-8043bbd42307",
-    "providerId": "d687d0d8-349b-4114-81ad-29e752bd49a1",
-    "providerType": "openai-compatible",
-    "modelId": "stealth/psychotic-killer",
-    "displayName": "Psychotic Killer (Stealth) (LF)"
-  },
-  {
-    "id": "e73f4b40-e328-4ca1-957b-421bfdf198ed",
-    "providerId": "d687d0d8-349b-4114-81ad-29e752bd49a1",
-    "providerType": "openai-compatible",
-    "modelId": "stealth/watermelonproduct",
-    "displayName": "Watermelon Product (Stealth) (LF)"
-  },
-  {
-    "id": "99f124b5-d668-43c6-afbc-d7514bfc1c77",
-    "providerId": "d687d0d8-349b-4114-81ad-29e752bd49a1",
-    "providerType": "openai-compatible",
-    "modelId": "stepfun-ai/step-5-preview",
-    "displayName": "Step 5 Preview (LF)"
-  },
-  {
-    "id": "d46c894b-f8c0-433f-9aa5-0e6e17e9a4e4",
-    "providerId": "d687d0d8-349b-4114-81ad-29e752bd49a1",
-    "providerType": "openai-compatible",
-    "modelId": "tencent/hy4",
-    "displayName": "Hy4 (LF)"
-  },
-  {
-    "id": "cc56cad1-2fb8-4a36-9cd4-e41bfab80a06",
-    "providerId": "d687d0d8-349b-4114-81ad-29e752bd49a1",
-    "providerType": "openai-compatible",
-    "modelId": "tencent/hy4-flash",
-    "displayName": "Hy4 Flash (LF)"
   },
   {
     "id": "843a25d5-bd2b-4eca-8e5b-69949c167843",
@@ -1144,6 +655,13 @@
     "providerType": "openai-compatible",
     "modelId": "XGenerationLab/XiYanSQL-QwenCoder-32B-2504",
     "displayName": "XiYanSQL-QwenCoder-32B-2504 (MS)"
+  },
+  {
+    "id": "60c3e78a-4682-479b-bb6f-f1c7551c3d47",
+    "providerId": "3b1ab029-5556-415a-885d-53aa72c7308a",
+    "providerType": "openai-compatible",
+    "modelId": "XingChen-AGI/Xing4.1-Preview",
+    "displayName": "Xing4.1-Preview (MS)"
   },
   {
     "id": "f8fc0c9f-ca5c-4116-9b9c-6a405508ea0e",
