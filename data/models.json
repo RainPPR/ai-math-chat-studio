@@ -410,6 +410,13 @@
     "reasoningEffort": "max"
   },
   {
+    "id": "6608b397-3ae1-458b-a275-d8402e7e53fa",
+    "providerId": "p-kilo-gw",
+    "providerType": "openai-compatible",
+    "modelId": "scaledown/toolcall:free",
+    "displayName": "ScaleDown: Toolcall (Kilo) (KG)"
+  },
+  {
     "id": "79500592-493e-4abe-a33a-6d6ad05f5fb1",
     "providerId": "p-kilo-gw",
     "providerType": "openai-compatible",
