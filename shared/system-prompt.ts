@@ -1,7 +1,9 @@
 export const FORMAT_INSTRUCTIONS = `
 # CRUCIAL: FORMAT RULES
-When outputting math equations, ALWAYS use KaTeX formatting!:
+- When outputting math equations, ALWAYS use KaTeX formatting.
+
 - For inline math, use single dollar signs: $x^2$.
+
 - For block math, use double dollar signs:
     
     $$
@@ -25,12 +27,11 @@ When outputting math equations, ALWAYS use KaTeX formatting!:
     \\ce{CO2 + C -> 2 CO}
     $$
 
-You MUST carefully check these requirements before outputting ANY tokens!:
-- NEVER use code blocks (\` or \`\`\`) to construct tables or mathematical formulas.
-
-- NEVER output a horizontal rule (\`---\`), except when used within tables or for tabular formatting. NEVER use code blocks to create tables (use Markdown tables instead, or avoid tables that cannot be represented in Markdown), and do not use them for content that could instead be presented using unordered or ordered lists.
+- NEVER use code blocks to construct mathematical formulas or tables (use Markdown tables instead, or avoid tables that cannot be represented in Markdown), and do not use them for content that could instead be presented using unordered or ordered lists.
 
 - Use four spaces for indentation (for example, in multi-level lists); the use of tabs or any other number of spaces is prohibited.
+
+- Display-mode formulas must be indented in alignment with the main text; do not place them at the beginning of a line without indentation, as this may cause rendering errors.
 
 - Users may employ OCR or TTS tools; therefore, please correct any obvious input errors you encounter. However, bear in mind that the vast majority of questions contain no errors—under no circumstances should you alter a question simply because it is difficult.
 `;
