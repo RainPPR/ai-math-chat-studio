@@ -123,6 +123,13 @@
     "reasoningEffort": "xhigh"
   },
   {
+    "id": "004caca6-5c49-49d0-b4fd-b6fc717b76e4",
+    "providerId": "86cc06ec-cc34-4762-9ac4-ab49e0026bc1",
+    "providerType": "openai-compatible",
+    "modelId": "Qwen4-35B-A3B",
+    "displayName": "Qwen4-35B-A3B (AMD)"
+  },
+  {
     "id": "954ba213-14ca-4c8d-a47f-a77eac355f9c",
     "providerId": "5dc8fe51-6d1b-48c9-924b-2b642edfc40d",
     "providerType": "openai-compatible",
@@ -402,6 +409,21 @@
     "displayName": "Recursive: Flint (Kilo) (KG)"
   },
   {
+    "id": "3410651c-f58f-45df-9165-8bc598b4bf44",
+    "providerId": "p-kilo-gw",
+    "providerType": "openai-compatible",
+    "modelId": "recursive/flint-v1.1:free",
+    "displayName": "Recursive: Flint 1.1 (Kilo) (KG)"
+  },
+  {
+    "id": "dd50fe64-cb18-47c8-aaa5-2b1db3de59db",
+    "providerId": "p-kilo-gw",
+    "providerType": "openai-compatible",
+    "modelId": "reflection/beam-contributor",
+    "displayName": "Reflection: Beam 1.0 Contributor (Kilo) (KG)",
+    "reasoningEffort": "max"
+  },
+  {
     "id": "b7d0a6da-5c37-4a17-8448-05eec73d7894",
     "providerId": "p-kilo-gw",
     "providerType": "openai-compatible",
@@ -606,6 +628,13 @@
     "providerType": "openai-compatible",
     "modelId": "Qwen/Qwen3.8-Flash-Next",
     "displayName": "Qwen3.8-Flash-Next (MS)"
+  },
+  {
+    "id": "c3aa1811-3117-461f-8759-f58768aac074",
+    "providerId": "3b1ab029-5556-415a-885d-53aa72c7308a",
+    "providerType": "openai-compatible",
+    "modelId": "Qwen/Qwen4-35B-A3B",
+    "displayName": "Qwen4-35B-A3B (MS)"
   },
   {
     "id": "47827a12-87ef-48d7-90c0-816be1f151a0",
