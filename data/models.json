@@ -344,6 +344,13 @@
     "reasoningEffort": "high"
   },
   {
+    "id": "f0eaac0d-b9cf-43f1-8c80-d5b92515ffbf",
+    "providerId": "p-kilo-gw",
+    "providerType": "openai-compatible",
+    "modelId": "google/gemma-4-31b-it:free",
+    "displayName": "Google: Gemma 4 31B (Kilo) (KG)"
+  },
+  {
     "id": "447b0260-b9da-4515-8934-fbf7e67b68ec",
     "providerId": "p-kilo-gw",
     "providerType": "openai-compatible",
@@ -356,6 +363,14 @@
     "providerType": "openai-compatible",
     "modelId": "liquid/lfm-3-1.7b:free",
     "displayName": "LiquidAI: LFM3-1.7B (Kilo) (KG)"
+  },
+  {
+    "id": "41186b77-9d34-4071-a86c-05b8757ead58",
+    "providerId": "p-kilo-gw",
+    "providerType": "openai-compatible",
+    "modelId": "meta/muse-ember-1.1:free",
+    "displayName": "Meta: Muse Ember 1.1 (Kilo) (KG)",
+    "reasoningEffort": "max"
   },
   {
     "id": "ad8da742-494c-42c8-bdb9-854a76f59d9b",
@@ -445,6 +460,14 @@
     "modelId": "stealth/glyph-cluster",
     "displayName": "Glyph Cluster (Kilo) (KG)",
     "reasoningEffort": "xhigh"
+  },
+  {
+    "id": "1d25a065-f2a9-4979-8124-ba6f196e87c6",
+    "providerId": "p-kilo-gw",
+    "providerType": "openai-compatible",
+    "modelId": "stealth/tinsel-alpha",
+    "displayName": "Tinsel Alpha (Kilo) (KG)",
+    "reasoningEffort": "max"
   },
   {
     "id": "843a25d5-bd2b-4eca-8e5b-69949c167843",
@@ -691,6 +714,20 @@
     "providerType": "openai-compatible",
     "modelId": "XGenerationLab/XiYanSQL-QwenCoder-32B-2504",
     "displayName": "XiYanSQL-QwenCoder-32B-2504 (MS)"
+  },
+  {
+    "id": "73ca4eb2-3aba-461e-9d46-c24d4e32f90c",
+    "providerId": "3b1ab029-5556-415a-885d-53aa72c7308a",
+    "providerType": "openai-compatible",
+    "modelId": "XingChen-AGI/Xing4.0-29B-A4B",
+    "displayName": "Xing4.0-29B-A4B (MS)"
+  },
+  {
+    "id": "204ed9a2-893e-4c31-95db-427971a72a89",
+    "providerId": "3b1ab029-5556-415a-885d-53aa72c7308a",
+    "providerType": "openai-compatible",
+    "modelId": "XingChen-AGI/Xing4.0-29B-Intent",
+    "displayName": "Xing4.0-29B-Intent (MS)"
   },
   {
     "id": "60c3e78a-4682-479b-bb6f-f1c7551c3d47",

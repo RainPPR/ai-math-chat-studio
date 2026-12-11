@@ -1,0 +1,15 @@
+{
+  "id": "5b8ab008-3bf6-4dff-9a26-48b624009cc8",
+  "title": "介绍你自己",
+  "messages": [
+    {
+      "id": "d54ad220-19d8-4cf5-9166-2919db9dd0c9",
+      "role": "user",
+      "content": "介绍你自己",
+      "createdAt": "2026-12-11T04:17:39.087Z"
+    }
+  ],
+  "createdAt": "2026-12-11T04:17:39.087Z",
+  "updatedAt": "2026-12-11T04:17:58.786Z",
+  "characterId": "b37c8e1a-54f8-4aae-b337-ca1014a433e5"
+}
