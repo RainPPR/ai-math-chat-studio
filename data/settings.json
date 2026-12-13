@@ -1,8 +1,6 @@
 {
   "activeSkillIds": [
-    "b83eacb8-2ab7-4a98-b47b-7cce377d4f7f",
-    "8139aa5b-ddc1-4dcd-b23a-f1aa4bcdbd91",
-    "f8513ca7-52fb-4748-8389-af1db9d071f7"
+    "1ba8de64-9def-4ccf-b8ea-46c244caa98b"
   ],
   "systemPrompt": "",
   "renderThinkingAsMarkdown": true,
@@ -27,6 +25,6 @@
   ],
   "chatgptChunkRemarks": {},
   "stickyNotes": [],
-  "activeCharacterId": "b37c8e1a-54f8-4aae-b337-ca1014a433e5",
-  "activeModelId": "ed386ff6-52e1-4110-a55a-0ca0b5185e9e"
+  "activeCharacterId": "bbe3e239-71d7-4be8-8570-5a730c61279e",
+  "activeModelId": "3e41133c-95a6-4704-8fcf-739a09b43485"
 }

@@ -239,6 +239,20 @@
     "displayName": "Gemini Robotics-ER 2 Streaming Preview (GAISAPI)"
   },
   {
+    "id": "1034cf8d-8208-4016-aeab-c21b153459ce",
+    "providerId": "a9042535-d764-44b3-8bf2-09bc24112796",
+    "providerType": "openai-compatible",
+    "modelId": "gemini-transcribe-1",
+    "displayName": "Gemini Transcribe 1 (GAISAPI)"
+  },
+  {
+    "id": "c9525430-5d13-4a2b-acb1-b47d9e27f143",
+    "providerId": "a9042535-d764-44b3-8bf2-09bc24112796",
+    "providerType": "openai-compatible",
+    "modelId": "gemini-transcribe-live-1",
+    "displayName": "Gemini Transcribe Live 1 (GAISAPI)"
+  },
+  {
     "id": "fa842c66-5f58-43e2-9bd5-49dd94c05ef8",
     "providerId": "a9042535-d764-44b3-8bf2-09bc24112796",
     "providerType": "openai-compatible",
