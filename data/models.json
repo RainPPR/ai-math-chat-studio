@@ -37,14 +37,6 @@
     "reasoningEffort": "max"
   },
   {
-    "id": "cf8a95c9-e395-4f3b-9e07-b87d09b5571b",
-    "providerId": "86cc06ec-cc34-4762-9ac4-ab49e0026bc1",
-    "providerType": "openai-compatible",
-    "modelId": "DeepSeek-V4-Flash-Vision-Exp",
-    "displayName": "DeepSeek V4 Flash Vision Exp (AMD)",
-    "reasoningEffort": "max"
-  },
-  {
     "id": "244975d9-a12b-4ea4-8453-166d33857d1f",
     "providerId": "86cc06ec-cc34-4762-9ac4-ab49e0026bc1",
     "providerType": "openai-compatible",
@@ -71,13 +63,6 @@
     "providerType": "openai-compatible",
     "modelId": "Hy4-flash",
     "displayName": "Hy4-flash (AMD)"
-  },
-  {
-    "id": "ddf242d5-de92-458c-b1f9-fff16492ed7e",
-    "providerId": "86cc06ec-cc34-4762-9ac4-ab49e0026bc1",
-    "providerType": "openai-compatible",
-    "modelId": "Inkling-2-Mini",
-    "displayName": "inkling-2-mini (AMD)"
   },
   {
     "id": "f5ac07ee-6feb-4e92-bf52-28c00d1ed432",
@@ -232,27 +217,6 @@
     "displayName": "Gemini Robotics-ER 2 Preview (Search) (GAISAPI)"
   },
   {
-    "id": "ed386ff6-52e1-4110-a55a-0ca0b5185e9e",
-    "providerId": "a9042535-d764-44b3-8bf2-09bc24112796",
-    "providerType": "openai-compatible",
-    "modelId": "gemini-robotics-er-2-streaming-preview",
-    "displayName": "Gemini Robotics-ER 2 Streaming Preview (GAISAPI)"
-  },
-  {
-    "id": "1034cf8d-8208-4016-aeab-c21b153459ce",
-    "providerId": "a9042535-d764-44b3-8bf2-09bc24112796",
-    "providerType": "openai-compatible",
-    "modelId": "gemini-transcribe-1",
-    "displayName": "Gemini Transcribe 1 (GAISAPI)"
-  },
-  {
-    "id": "c9525430-5d13-4a2b-acb1-b47d9e27f143",
-    "providerId": "a9042535-d764-44b3-8bf2-09bc24112796",
-    "providerType": "openai-compatible",
-    "modelId": "gemini-transcribe-live-1",
-    "displayName": "Gemini Transcribe Live 1 (GAISAPI)"
-  },
-  {
     "id": "fa842c66-5f58-43e2-9bd5-49dd94c05ef8",
     "providerId": "a9042535-d764-44b3-8bf2-09bc24112796",
     "providerType": "openai-compatible",
@@ -350,41 +314,11 @@
     "thinkingLevel": "high"
   },
   {
-    "id": "c75b5831-e119-4510-9caa-03afb1710fa9",
-    "providerId": "p-kilo-gw",
-    "providerType": "openai-compatible",
-    "modelId": "baidu/ernie-5.5-flash-preview:free",
-    "displayName": "Baidu: ERNIE-5.5-Flash-Preview (Kilo) (KG)",
-    "reasoningEffort": "high"
-  },
-  {
-    "id": "f0eaac0d-b9cf-43f1-8c80-d5b92515ffbf",
-    "providerId": "p-kilo-gw",
-    "providerType": "openai-compatible",
-    "modelId": "google/gemma-4-31b-it:free",
-    "displayName": "Google: Gemma 4 31B (Kilo) (KG)"
-  },
-  {
     "id": "447b0260-b9da-4515-8934-fbf7e67b68ec",
     "providerId": "p-kilo-gw",
     "providerType": "openai-compatible",
     "modelId": "kilo-auto/free",
     "displayName": "Auto Free (Kilo) (KG)"
-  },
-  {
-    "id": "72e779e9-4c4d-499b-9eca-f90f05103005",
-    "providerId": "p-kilo-gw",
-    "providerType": "openai-compatible",
-    "modelId": "liquid/lfm-3-1.7b:free",
-    "displayName": "LiquidAI: LFM3-1.7B (Kilo) (KG)"
-  },
-  {
-    "id": "41186b77-9d34-4071-a86c-05b8757ead58",
-    "providerId": "p-kilo-gw",
-    "providerType": "openai-compatible",
-    "modelId": "meta/muse-ember-1.1:free",
-    "displayName": "Meta: Muse Ember 1.1 (Kilo) (KG)",
-    "reasoningEffort": "max"
   },
   {
     "id": "ad8da742-494c-42c8-bdb9-854a76f59d9b",
@@ -423,21 +357,6 @@
     "displayName": "OpenRouter Free Models Router (Kilo) (KG)"
   },
   {
-    "id": "8b1838e5-1116-4a1d-b552-4958e52bf71f",
-    "providerId": "p-kilo-gw",
-    "providerType": "openai-compatible",
-    "modelId": "particle-ai/particle-1:free",
-    "displayName": "Particle AI: Particle-1 (Kilo) (KG)",
-    "reasoningEffort": "max"
-  },
-  {
-    "id": "18e1ca38-f9f0-44cf-8ca4-ab669d432a80",
-    "providerId": "p-kilo-gw",
-    "providerType": "openai-compatible",
-    "modelId": "recursive/flint-v1.0:free",
-    "displayName": "Recursive: Flint (Kilo) (KG)"
-  },
-  {
     "id": "3410651c-f58f-45df-9165-8bc598b4bf44",
     "providerId": "p-kilo-gw",
     "providerType": "openai-compatible",
@@ -445,20 +364,11 @@
     "displayName": "Recursive: Flint 1.1 (Kilo) (KG)"
   },
   {
-    "id": "dd50fe64-cb18-47c8-aaa5-2b1db3de59db",
+    "id": "2c0bd6ba-223a-4fd6-8e16-71004740ee24",
     "providerId": "p-kilo-gw",
     "providerType": "openai-compatible",
-    "modelId": "reflection/beam-contributor",
-    "displayName": "Reflection: Beam 1.0 Contributor (Kilo) (KG)",
-    "reasoningEffort": "max"
-  },
-  {
-    "id": "b7d0a6da-5c37-4a17-8448-05eec73d7894",
-    "providerId": "p-kilo-gw",
-    "providerType": "openai-compatible",
-    "modelId": "reflection/beam-free",
-    "displayName": "Reflection: Beam 1.0 (Free) (Kilo) (KG)",
-    "reasoningEffort": "max"
+    "modelId": "scaledown/toolcall-fast:free",
+    "displayName": "ScaleDown: Toolcall Fast (Kilo) (KG)"
   },
   {
     "id": "6608b397-3ae1-458b-a275-d8402e7e53fa",
@@ -476,11 +386,19 @@
     "reasoningEffort": "xhigh"
   },
   {
-    "id": "1d25a065-f2a9-4979-8124-ba6f196e87c6",
+    "id": "0cd58024-4c86-45dc-bdca-a1b66f37b8f8",
     "providerId": "p-kilo-gw",
     "providerType": "openai-compatible",
-    "modelId": "stealth/tinsel-alpha",
-    "displayName": "Tinsel Alpha (Kilo) (KG)",
+    "modelId": "upstage/solar-mini-4-5-free",
+    "displayName": "Upstage: Solar Mini 4.5 (Kilo) (KG)",
+    "reasoningEffort": "high"
+  },
+  {
+    "id": "1f425dc1-a212-4f0b-85b3-3498efa0c0af",
+    "providerId": "p-kilo-gw",
+    "providerType": "openai-compatible",
+    "modelId": "z-ai/glm-5.3:free",
+    "displayName": "Z.ai: GLM 5.3 (Kilo) (KG)",
     "reasoningEffort": "max"
   },
   {
@@ -518,6 +436,13 @@
     "providerType": "openai-compatible",
     "modelId": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
     "displayName": "DeepSeek-V4.1-Flash-1017 (MS)"
+  },
+  {
+    "id": "29a82fe5-1a92-41e7-8c0b-d08132b24c12",
+    "providerId": "3b1ab029-5556-415a-885d-53aa72c7308a",
+    "providerType": "openai-compatible",
+    "modelId": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+    "displayName": "DeepSeek-V4.1-Flash-1214 (MS)"
   },
   {
     "id": "bdbecb38-9653-421b-952b-06aad3ab48ea",
