@@ -27,7 +27,7 @@
   - 对非 Google 提供商按 `modelSyncType`（`'none' | 'json' | 'v1_models'`）自动同步远端模型列表（旧配置若存在 `modelSource` 且未设 `modelSyncType` 则按 `'json'` 处理）
   - 通过 `isTextGenerationModel()` 优先检查 `modelId`、`displayName`、`endpoints`、`object`/`type`/`mode` 与排除关键词，过滤 embedding、绘图、TTS/audio、moderation、rerank 等非文本生成模型
   - `/v1/models` 模式使用 `buildProviderHeaders()` 注入配置的 `apiKey`（及 `.env` 回退），仅发送给解析后的目标端点，不会泄露给任意 URL
-  - 按 `modelId` 分组保留现有本地模型实例（含 UUID、自定义 `displayName`、`temperature`、`maxTokens`、`reasoningEffort`、`thinkingLevel`、`extraBody`、`injectThinkingTemplate`），支持同 `modelId` 多实例；若本地已有未在远端返回但用户自定义过名称或参数的模型也会予以保留
+  - 按 `modelId` 分组保留仍在远端目录中的既有本地模型实例（含 UUID、自定义 `displayName`、`temperature`、`maxTokens`、`reasoningEffort`、`thinkingLevel`、`extraBody`、`injectThinkingTemplate`），支持同 `modelId` 多实例；若远端已删除（或不再通过过滤）该模型，则在同步时将其从本地移除（并在必要时清空失效的 `activeModelId`）
   - 默认展示名称由 `deriveDisplayName()` 生成：若含 `a/b` 前缀则提取末段 `b`，并附加基于提供商名称大写字母生成的缩写括号（如 `ModelScope` → `MS`、`FreeTheAI*` → `FTAI`、`AMD*` → `AMD`）
 
 - **`server/routes/chat.ts`** — 模型/提供商解析

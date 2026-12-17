@@ -236,8 +236,12 @@ async function syncRemoteModels(settingsFile: string) {
 
         const newModelsForProvider: any[] = [];
         const processedModelIds = new Set<string>();
+        let addedCount = 0;
 
         for (const remote of parsedRemoteModels) {
+          if (processedModelIds.has(remote.modelId)) {
+            continue;
+          }
           processedModelIds.add(remote.modelId);
           const existingList = existingByModelId.get(remote.modelId);
 
@@ -287,6 +291,7 @@ async function syncRemoteModels(settingsFile: string) {
             }
           } else {
             // New model from remote
+            addedCount += 1;
             newModelsForProvider.push({
               id: crypto.randomUUID(),
               providerId: provider.id,
@@ -303,31 +308,7 @@ async function syncRemoteModels(settingsFile: string) {
           }
         }
 
-        // Keep existing models that were not in remote list IF user configured custom settings or custom display name
-        for (const existing of existingForProvider) {
-          if (!processedModelIds.has(existing.modelId)) {
-            const defaultDerivedName = deriveDisplayName(existing.modelId, existing.modelId, provider.name);
-            const hasCustomDisplayName = Boolean(
-              existing.displayName &&
-              existing.displayName !== existing.modelId &&
-              !existing.displayName.includes('/') &&
-              existing.displayName !== defaultDerivedName
-            );
-
-            const hasCustomizations =
-              hasCustomDisplayName ||
-              existing.temperature !== undefined ||
-              existing.maxTokens !== undefined ||
-              existing.reasoningEffort !== undefined ||
-              existing.thinkingLevel !== undefined ||
-              existing.extraBody !== undefined ||
-              existing.injectThinkingTemplate !== undefined;
-
-            if (hasCustomizations) {
-              newModelsForProvider.push(existing);
-            }
-          }
-        }
+        const removedCount = existingForProvider.filter((m: any) => !processedModelIds.has(m.modelId)).length;
 
         settings.models = [...otherModels, ...newModelsForProvider];
 
@@ -337,7 +318,7 @@ async function syncRemoteModels(settingsFile: string) {
         }
 
         modified = true;
-        console.log(`[Sync] Provider ${provider.name}: updated to ${newModelsForProvider.length} models`);
+        console.log(`[Sync] Provider ${provider.name}: updated to ${newModelsForProvider.length} models (added ${addedCount}, removed ${removedCount})`);
       } catch (err: any) {
         console.error(`[Sync] Error syncing ${provider.name}: ${err.message}`);
       }

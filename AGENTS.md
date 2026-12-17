@@ -77,7 +77,7 @@
 
 **Providers tab**：
 - 添加/管理提供商实例（Google / Nvidia / OpenAI Compatible）。
-- 配置每个提供商的 API Key、Base URL、Env Key Prefix 与模型同步模式 `modelSyncType`（`'none' | 'json' | 'v1_models'`，服务端启动时自动同步并过滤非文本生成模型，保留既有模型 UUID 与用户参数）。
+- 配置每个提供商的 API Key、Base URL、Env Key Prefix 与模型同步模式 `modelSyncType`（`'none' | 'json' | 'v1_models'`，服务端启动时自动同步并过滤非文本生成模型；保留远端仍存在模型的既有 UUID 与用户参数，并移除上游已删除的模型）。
 
 **Models tab**：
 - 顶部独立配置 **临时模型 (Temp Models)**（持久化至 `/data/temp-models.json` 且已 `.gitignore`，不依赖 Provider 实例，支持显式 `baseURL` 与 `apiKey`）。
