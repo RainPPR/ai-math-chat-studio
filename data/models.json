@@ -161,7 +161,7 @@
     "providerId": "a9042535-d764-44b3-8bf2-09bc24112796",
     "providerType": "openai-compatible",
     "modelId": "gemini-4-hydrogen",
-    "displayName": "Gemini 4 Hydrogen (GAISAPI)",
+    "displayName": "Gemini Hydrogen (GAISAPI)",
     "maxTokens": 1048576,
     "reasoningEffort": "max"
   },
@@ -170,7 +170,7 @@
     "providerId": "a9042535-d764-44b3-8bf2-09bc24112796",
     "providerType": "openai-compatible",
     "modelId": "gemini-4-hydrogen-search",
-    "displayName": "Gemini 4 Hydrogen (Search) (GAISAPI)",
+    "displayName": "Gemini Hydrogen (Search) (GAISAPI)",
     "maxTokens": 1048576,
     "reasoningEffort": "max"
   },
@@ -201,6 +201,24 @@
     "providerType": "openai-compatible",
     "modelId": "gemini-flash-lite-latest-search",
     "displayName": "Gemini Flash-Lite Latest (Search) (GAISAPI)"
+  },
+  {
+    "id": "1645fe99-1d26-4046-b82e-77f62c7b34b4",
+    "providerId": "a9042535-d764-44b3-8bf2-09bc24112796",
+    "providerType": "openai-compatible",
+    "modelId": "gemini-helium",
+    "displayName": "Gemini Helium (GAISAPI)",
+    "maxTokens": 1048576,
+    "reasoningEffort": "max"
+  },
+  {
+    "id": "b22f57d0-4cd2-45a6-bde9-32f22b9965a8",
+    "providerId": "a9042535-d764-44b3-8bf2-09bc24112796",
+    "providerType": "openai-compatible",
+    "modelId": "gemini-helium-search",
+    "displayName": "Gemini Helium (Search) (GAISAPI)",
+    "maxTokens": 1048576,
+    "reasoningEffort": "max"
   },
   {
     "id": "f837d63d-540c-4b14-952a-c910a17f5ae5",
@@ -314,11 +332,25 @@
     "thinkingLevel": "high"
   },
   {
+    "id": "3ac7b6d1-2947-4e79-9d45-aee93842bdfb",
+    "providerId": "p-kilo-gw",
+    "providerType": "openai-compatible",
+    "modelId": "~recursive/flint-latest:free",
+    "displayName": "Recursive: Flint Latest (Kilo) (KG)"
+  },
+  {
     "id": "447b0260-b9da-4515-8934-fbf7e67b68ec",
     "providerId": "p-kilo-gw",
     "providerType": "openai-compatible",
     "modelId": "kilo-auto/free",
     "displayName": "Auto Free (Kilo) (KG)"
+  },
+  {
+    "id": "df770efe-3322-49e9-920e-1a808a972f60",
+    "providerId": "p-kilo-gw",
+    "providerType": "openai-compatible",
+    "modelId": "liquid/lfm-3-1.7b:free",
+    "displayName": "LiquidAI: LFM3-1.7B (Kilo) (KG)"
   },
   {
     "id": "ad8da742-494c-42c8-bdb9-854a76f59d9b",
@@ -357,6 +389,14 @@
     "displayName": "OpenRouter Free Models Router (Kilo) (KG)"
   },
   {
+    "id": "d69cfc52-6b71-47bb-a139-9bc0e72c6438",
+    "providerId": "p-kilo-gw",
+    "providerType": "openai-compatible",
+    "modelId": "prime-intellect/intellect-4:free",
+    "displayName": "Prime Intellect: INTELLECT-4 (Kilo) (KG)",
+    "reasoningEffort": "max"
+  },
+  {
     "id": "3410651c-f58f-45df-9165-8bc598b4bf44",
     "providerId": "p-kilo-gw",
     "providerType": "openai-compatible",
@@ -392,14 +432,6 @@
     "modelId": "upstage/solar-mini-4-5-free",
     "displayName": "Upstage: Solar Mini 4.5 (Kilo) (KG)",
     "reasoningEffort": "high"
-  },
-  {
-    "id": "1f425dc1-a212-4f0b-85b3-3498efa0c0af",
-    "providerId": "p-kilo-gw",
-    "providerType": "openai-compatible",
-    "modelId": "z-ai/glm-5.3:free",
-    "displayName": "Z.ai: GLM 5.3 (Kilo) (KG)",
-    "reasoningEffort": "max"
   },
   {
     "id": "843a25d5-bd2b-4eca-8e5b-69949c167843",
