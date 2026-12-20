@@ -1,40 +1,3 @@
-### 代码质量与格式规范
-
-```text
-本项目执行严格的代码质量和格式检查。所有代码必须通过 Prettier 和 TypeScript 的严格模式检查。
-```
-
-### 代码质量与格式规范 / 检查工具
-
-```text
-- **Formatting**: `bun run pretty` (prettier --check)
-- **Type Check**: `bun run check` (tsc --noEmit --strict)
-```
-
-### 代码质量与格式规范 / 修复工具
-
-```text
-- **自动修复格式**: `bun run pretty:fix`
-```
-
-### 代码质量与格式规范 / 严格修复规则
-
-```text
-1. **禁止未使用变量**: 所有的未使用变量必须移除。如果是 catch 子句中不需要 error 对象，使用 `catch { ... }` (ES2019+)。
-2. **禁止未使用的表达式**: 严禁将三元运算符或逻辑表达式作为独立语句使用。应使用标准的 `if/else` 语句。
-3. **严格类型检查**: TypeScript 必须处于 `--strict` 模式。严禁无故使用 `@ts-ignore` 或 `@ts-expect-error`。如果第三方库缺少类型或存在上游 Bug，必须在注释中说明原因。
-4. **文档同步**: 任何逻辑变更必须同步更新 `AGENTS.md` 和 `docs/` 目录下的相关文档。
-```
-
-### 代码质量与格式规范 / 最佳实践 (TypeScript)
-
-```text
-- **Make Illegal States Unrepresentable**: 使用辨析联合类型 (Discriminated Unions) 确保状态合法。
-- **Runtime Validation**: 对外部数据（API 响应、本地存储）使用 Zod 等工具进行运行时验证。
-- **Branded Types**: 对 ID 等原始类型使用 Branded Types 以增强区分度。
-- **Exhaustive Checks**: 使用 `never` 类型确保 `switch` 语句处理了所有可能的情况。
-```
-
 ### 项目架构概览
 
 ```text
@@ -302,129 +265,363 @@ graph TD
 -   **文档同步规则**: `AGENTS.md` 中明确规定，任何对代码、架构或数据模型的修改都必须同步更新相关的文档，以保持其准确性。
 ```
 
-### 文件结构
+### 代码质量与格式规范
 
 ```text
-ai-math-chat-studio/
-├── .env                      # 环境变量（不提交）
-├── .env.example              # 环境变量模板
-├── .github/
-│   └── workflows/
-│       ├── bun.yml           # TypeScript/Prettier 检查与 bundle/exe 构建工作流
-│       └── deploy.yml        # 推送 desktop 时同步 context7 与 main 分支
-├── .gitignore
-├── .gitignore-main-append    # sync-main.ts 合并到 main 分支 .gitignore 的附加规则
-├── .prettierignore           # Prettier 忽略文件
-├── AGENTS.md                 # AI 开发指导文件
-├── docs/                     # 项目文档
-│   ├── architecture.md       # 架构概览
-│   ├── api-providers.md      # AI 供应商集成
-│   ├── components.md         # 组件结构
-│   ├── data-models.md        # 数据模型
-│   ├── tech-stack.md         # 技术栈
-│   ├── linting-and-quality.md # 代码质量指南
-│   └── file-structure.md     # 本文件
-├── data/                     # 本地数据存储（不提交至 main）
-│   ├── settings.json         # 用户通用设置
-│   ├── providers.json        # 提供商数据
-│   ├── models.json           # 模型数据
-│   ├── temp-models.json      # 临时模型数据（已 Git 忽略）
-│   ├── characters.json       # 角色数据
-│   ├── skills.json           # 技能数据
-│   ├── templates.json        # 聊天自动填入模板设置
-│   ├── sessions/             # 会话数据
-│   └── log/                  # 日志数据 (YYYY-MM-DD.log)
-├── index.html                # SPA 入口 HTML
-├── scripts/                  # 构建与辅助脚本
-│   ├── build-bundle.ts       # 打包构建
-│   ├── build-bun-compile.ts  # bun compile 可执行文件构建
-│   ├── create-server-entry.ts # 生成服务端入口
-│   ├── prepare-context7.ts   # Context7 预处理
-│   ├── sync-context7.ts      # Context7 同步至 context7 分支
-│   └── sync-main.ts          # 同步仓库状态至 main 分支（作者 RainPPR + GitHub Actions bot 协作）
-├── package.json              # 项目依赖和脚本
-├── bun.lock                  # Bun 依赖锁定文件
-├── server.ts                 # 入口文件（import 'dotenv/config' + startApp()）
-├── server/                   # 后端模块
-│   ├── app.ts                # Express 5 应用组装，启动模型同步与路由挂载
-│   ├── vite-helper.ts        # Vite 开发服务器辅助
-│   ├── lib/
-│   │   └── settings-helper.ts # 分拆设置加载、透明迁移与原子保存
-│   ├── providers/            # AI 供应商相关
-│   │   ├── built-in.ts       # 内置提供商类型定义
-│   │   ├── config.ts         # 提供商配置解析（apiKey、baseURL）
-│   │   └── stream.ts         # 流式 API 调用（Google / Nvidia / OpenAI 兼容）
-│   ├── routes/               # API 路由
-│   │   ├── settings.ts       # /api/settings GET/PUT
-│   │   ├── templates.ts      # /api/templates GET/PUT
-│   │   ├── sessions.ts       # /api/sessions CRUD、duplicate、clean
-│   │   ├── chat.ts           # /api/sessions/:id/messages, generation, retry, continue, regenerate
-│   │   └── models.ts         # /api/providers, POST /api/providers/:type/models
-│   └── services/             # 核心服务
-│       ├── generation-manager.ts # GenerationManager：生成任务生命周期、SSE 订阅
-│       └── logger.ts         # 日志服务：拦截 console 输出并持久化到 data/log/
-├── shared/                   # 前后端共享的纯函数模块
-│   ├── chatgpt-export.ts     # ChatGPT 导出包构造（conversations.json / user.json / export_manifest.json）
-│   ├── skills.ts             # 技能定义与默认技能
-│   ├── sorting.ts            # 通用按名称/模型 ID 自动排序工具
-│   ├── system-prompt.ts      # 系统提示词拼装与 FORMAT_INSTRUCTIONS
-│   └── thinking.ts           # <think> 块解析、剥离与搜索归一化工具
-├── src/
-│   ├── App.tsx               # 主应用组件（状态管理中心）
-│   ├── main.tsx              # React 入口
-│   ├── index.css             # Tailwind 导入与 KaTeX / CJK 字体回退样式
-│   ├── types.ts              # TypeScript 类型定义
-│   ├── vite-env.d.ts         # Vite 类型声明
-│   ├── fonts/                # 中文排版子集字体（Noto Sans SC / Noto Serif SC）
-│   ├── components/
-│   │   ├── BatchExportModal.tsx # 批量多选会话导出为 .md/.txt ZIP 弹窗
-│   │   ├── ChatArea.tsx      # 聊天区域（SSE 订阅 + 消息列表 + 输入/编辑/打印弹窗）
-│   │   ├── MarkdownRenderer.tsx # Markdown + KaTeX + TOC 锚点渲染器
-│   │   ├── SettingsModal.tsx # 设置弹窗（General / Providers / Models / Characters / Skills / Templates）
-│   │   ├── Sidebar.tsx       # 左侧栏（会话列表、全文检索、批量导出、加星）
-│   │   └── TOCSidebar.tsx    # 右侧可调宽目录导航栏
-│   └── lib/
-│       ├── api.ts            # 统一 API 客户端（REST + SSE 订阅）
-│       ├── mathEngine.ts     # KaTeX 共享选项与中央宏定义
-│       ├── toc.ts            # 基于 unified/remark 的 Markdown AST 目录提取
-│       └── utils.ts          # cn() 样式合并工具
-├── tsconfig.json             # TypeScript 配置
-└── vite.config.ts            # Vite 构建配置
+本项目执行严格的代码质量和格式检查。所有代码必须通过 Prettier 和 TypeScript 的严格模式检查。
 ```
 
-### 文件结构 / 关键文件说明
+### 代码质量与格式规范 / 检查工具
 
 ```text
-| 文件 | 职责 |
-|------|------|
-| `server.ts` | 入口文件，`import 'dotenv/config'` + `startApp()` |
-| `server/app.ts` | Express 5 应用组装，执行 `syncRemoteModels`，挂载路由，创建 `GenerationManager` |
-| `server/lib/settings-helper.ts` | 设置文件分拆读写（`settings.json` 与 5 个列表 JSON）、旧字段迁移及原子写入 |
-| `server/providers/built-in.ts` | 内置 3 种提供商类型定义（google / nvidia / openai-compatible） |
-| `server/providers/config.ts` | 提供商配置解析（apiKey、baseURL、envKey） |
-| `server/providers/stream.ts` | 流式 API 调用（Google / Nvidia / OpenAI 兼容） |
-| `server/services/generation-manager.ts` | **核心服务**：`GenerationManager` 管理生成任务生命周期、SSE 订阅、并发、取消 |
-| `server/services/logger.ts` | **日志服务**：拦截 console 输出并持久化到 `data/log/` |
-| `server/routes/chat.ts` | POST messages、GET generation（SSE）、DELETE stop、POST retry/continue/regenerate |
-| `server/routes/settings.ts` | `/api/settings` GET/PUT |
-| `server/routes/templates.ts` | `/api/templates` GET/PUT |
-| `server/routes/sessions.ts` | `/api/sessions` GET/GET/:id/PATCH/:id/DELETE/:id/duplicate/clean |
-| `server/routes/models.ts` | GET `/api/providers`、POST `/api/providers/:type/models` |
-| `shared/chatgpt-export.ts` | ChatGPT 导出包构造器（`buildChatGPTConversation`、`buildChatGPTBundleFiles`） |
-| `shared/sorting.ts` | 配置列表自动排序函数（`sortByName`、`sortModels` 等） |
-| `shared/system-prompt.ts` | 系统提示词组合与 `FORMAT_INSTRUCTIONS` |
-| `shared/thinking.ts` | `<think>` 提取、剥离与搜索归一化工具 |
-| `src/App.tsx` | 状态管理、未保存会话追踪、`settingsSaveQueue` 同步、per-session generating 状态 |
-| `src/lib/api.ts` | 统一 API 客户端，封装 REST 调用和 SSE 订阅逻辑 |
-| `src/lib/mathEngine.ts` | KaTeX `SHARED_KATEX_OPTIONS` 与 `CENTRAL_MACROS` |
-| `src/lib/toc.ts` | 基于 Markdown AST 的标题提取与清理 |
-| `src/components/ChatArea.tsx` | 聊天 UI、草稿存储、放大编辑弹窗、分块编辑、目录联动与纯净打印 |
-| `src/components/TOCSidebar.tsx` | 目录导航栏，支持层级过滤、滚动高亮联动与移动端抽屉 |
-| `src/components/BatchExportModal.tsx` | 多选会话打包导出 `.md` / `.txt` 压缩包 |
-| `src/components/SettingsModal.tsx` | 设置弹窗（General / Providers / Models / Characters / Skills / Templates） |
-| `src/components/Sidebar.tsx` | 左侧栏 UI，支持角色过滤、全文搜索、批量导出与会话加星 |
-| `src/components/MarkdownRenderer.tsx` | Markdown 渲染管线，集成 KaTeX 与 `rehypeTocHeadingIds` |
-| `src/types.ts` | TypeScript 接口定义（`ProviderInstance`, `ModelInstance`, `TempModel`, `UserSettings`, `ChatSession` 等） |
+- **Formatting**: `bun run pretty` (prettier --check)
+- **Type Check**: `bun run check` (tsc --noEmit --strict)
+```
+
+### 代码质量与格式规范 / 修复工具
+
+```text
+- **自动修复格式**: `bun run pretty:fix`
+```
+
+### 代码质量与格式规范 / 严格修复规则
+
+```text
+1. **禁止未使用变量**: 所有的未使用变量必须移除。如果是 catch 子句中不需要 error 对象，使用 `catch { ... }` (ES2019+)。
+2. **禁止未使用的表达式**: 严禁将三元运算符或逻辑表达式作为独立语句使用。应使用标准的 `if/else` 语句。
+3. **严格类型检查**: TypeScript 必须处于 `--strict` 模式。严禁无故使用 `@ts-ignore` 或 `@ts-expect-error`。如果第三方库缺少类型或存在上游 Bug，必须在注释中说明原因。
+4. **文档同步**: 任何逻辑变更必须同步更新 `AGENTS.md` 和 `docs/` 目录下的相关文档。
+```
+
+### 代码质量与格式规范 / 最佳实践 (TypeScript)
+
+```text
+- **Make Illegal States Unrepresentable**: 使用辨析联合类型 (Discriminated Unions) 确保状态合法。
+- **Runtime Validation**: 对外部数据（API 响应、本地存储）使用 Zod 等工具进行运行时验证。
+- **Branded Types**: 对 ID 等原始类型使用 Branded Types 以增强区分度。
+- **Exhaustive Checks**: 使用 `never` 类型确保 `switch` 语句处理了所有可能的情况。
+```
+
+### 组件结构文档
+
+```text
+
+```
+
+### 组件结构文档 / 组件树
+
+```text
+graph TD
+    App[App.tsx]
+    subgraph App Children
+        Sidebar[Sidebar.tsx]
+        ChatArea[ChatArea.tsx]
+        SettingsModal[SettingsModal.tsx]
+    end
+
+    App --> Sidebar
+    App --> ChatArea
+    App --> SettingsModal
+
+    subgraph Sidebar Children
+        BatchExportModal[BatchExportModal.tsx]
+    end
+
+    subgraph ChatArea Children
+        MessageItem[MessageItem]
+        TOCSidebar[TOCSidebar.tsx]
+    end
+
+    subgraph MessageItem Children
+        MarkdownRenderer[MarkdownRenderer.tsx]
+    end
+
+    subgraph SettingsModal Children
+        ActiveModelDropdown[ActiveModelDropdown]
+        ProviderEditor[ProviderEditor]
+        ModelEditor[ModelEditor]
+        TempModelEditor[TempModelEditor]
+    end
+
+    Sidebar --> BatchExportModal
+    ChatArea --> MessageItem
+    ChatArea --> TOCSidebar
+    MessageItem --> MarkdownRenderer
+    SettingsModal --> ActiveModelDropdown
+    SettingsModal --> ProviderEditor
+    SettingsModal --> ModelEditor
+    SettingsModal --> TempModelEditor
+```
+
+### 组件结构文档 / `App.tsx` — 状态管理中心
+
+```text
+**职责**:
+
+*   **状态中心**: 作为整个应用的顶层组件，管理所有核心状态，包括 `sessions`、`currentSessionId`、`unsavedSessionIds`、`settings`、`templates`、`isSettingsOpen`、per-session `generatingSessions` 与 `stoppingSessions`。
+*   **数据获取**: 启动时并行拉取 `sessions`、`settings`、`templates` 与正在运行的生成任务列表（`getRunningSessions`）。
+*   **未保存会话管理**: 使用 `unsavedSessionIds` Set 跟踪本地尚未发送消息的新建会话，`handleNewChat` 复用既有未保存会话；`handleDeleteChat` 会停止生成流（`api.chat.stop(id)`），对已落盘会话调用 `api.sessions.delete(id)`，并清理本地草稿与加星记录。
+*   **设置持久化与生成同步**: 共享状态变更通过 `updateGlobalSettings` 串行进入 `settingsSaveQueue`；在发起任何生成操作（`handleSendMessage`、`handleRetry`、`handleContinue`、`handleRegenerate`）前调用 `awaitSettledSettingsSave()`，确保最新设置已完整写入磁盘再由后端解析。
+*   **角色过继同步**: `handleSaveSettings` 在保存设置后重新拉取服务端会话列表，同时保留本地未保存会话并根据 `characterReassignments`（或回退到 `activeCharacterId`）更新其 `characterId`。
+*   **关闭拦截**: 注册全局 `window` `beforeunload` 监听器，在关闭标签页或刷新浏览器前提示确认。
+*   **左侧栏宽度记忆**: 桌面端拖拽调整左侧栏宽度（`180px`–`480px`，默认 `256px`）后，自动记忆至 `localStorage`（`chat_sidebar_width`）。
+```
+
+### 组件结构文档 / `Sidebar.tsx` — 左侧栏
+
+```text
+**职责**:
+
+*   **会话列表与分组**: 按更新时间倒序展示并按日期分组（今天 / 昨天 / 近7天日期 / 最近一个月 / 过去一年 / 更早）。
+*   **分类过滤**: 在会话列表上方提供角色选择器，允许用户按 `session.characterId` 过滤会话。
+*   **常规与全文搜索**:
+    *   默认实时按标题或会话 ID 过滤（忽略空白与大小写）。
+    *   点击输入框内的全文搜索按钮（或非空输入回车）进入全文搜索模式，调用 `normalizeForSearch`（忽略大小写、所有空白及 `<think>` 块）异步分批检索所有会话正文，显示进度条并锁定输入；通过 `activeSearchIdRef` 使过期的异步扫描失效，关闭/退出全文搜索时弹出确认弹窗。
+*   **批量导出模式**: 切换批量选择模式后可多选会话并打开 `BatchExportModal.tsx` 导出压缩包。
+*   **加星功能 (Starring)**: 支持黄、红、蓝、绿、橙五种预设颜色（`settings.starredSessions`），有加星会话时在顶部展示可折叠的「已加星会话」分组。
+*   **用户交互**: 切换、新建、复制、删除、加星会话，以及打开设置模态框。
+```
+
+### 组件结构文档 / `BatchExportModal.tsx` — 批量导出弹窗
+
+```text
+**职责**:
+
+*   **多选打包导出**: 接收 `selectedSessionIds`，逐一通过 `api.sessions.get(id)`（失败回退内存列表）拉取完整会话并使用 `JSZip` 打包为 `batch_export_YYYYMMDD_HHMMSS.zip`。
+*   **格式与思考开关**: 支持 Markdown（`.md`，含 `# 标题` 与 `### User/AI`）和纯文本（`.txt`，无 `#`/`###` 标题符号，使用 `[User]`/`[AI]`），并支持选择保留或通过 `stripThinking` 移除 `<think>` 块。
+*   **完整性校验**: 收集拉取失败的会话 ID，若存在失败项则中止打包并提示错误，避免生成不完整的导出包。
+```
+
+### 组件结构文档 / `ChatArea.tsx` — 聊天主区域
+
+```text
+**职责**:
+
+*   **消息显示与续写平滑更新**: 渲染会话消息列表，订阅 SSE (`delta`、`done`、`error`、`stopped`)。当处于生成中且末尾已存在 `model` 消息（Continue / Regenerate 场景）时，直接原地更新最后一条消息内容，避免重复块或布局跳动。
+*   **草稿持久化**: 将未发送的输入内容以 500ms 防抖保存至 `localStorage` 的 `chat_drafts`（7 天过期）；New Chat 与未保存会话使用专用键 `NEW_CHAT_DRAFT_KEY = '__new_chat_draft__'`。在组件卸载/会话切换时立即 flush，在发送消息或删除会话时清除。
+*   **输入与放大编辑弹窗**:
+    *   主输入框支持 `Ctrl+Enter` 发送、`Enter`/`Shift+Enter` 换行，并显示估算 Token 与字符数。默认与最小高度均为 `44px`（单行高度），不随输入内容自动伸缩；鼠标指向输入框顶部边缘即可上下拖动调整高度（上限 `60vh`），松手后自动记忆至 `localStorage`（`chat_input_height`）。
+    *   点击 `Maximize2` 按钮打开左右分栏放大编辑弹窗（左侧代码/Markdown `textarea`，右侧经 `useDeferredValue` 延迟优化的 `MarkdownRenderer` 实时预览）。文本框内按 `Tab` 插入两个空格（优先使用 `document.execCommand('insertText')` 并提供手动选区回退）；弹窗内其它可聚焦元素使用 `Tab` 焦点陷阱，`Esc` 或 `Minimize2` 关闭后焦点恢复至打开按钮；弹窗内禁止直接发送消息以防长内容误发。
+*   **会话级编辑与角色标记**:
+    *   顶栏展示并允许修改当前会话的 `characterId`（通过 `onUpdateSessionCharacter` 更新会话本身，与全局 `settings.activeCharacterId` 完全解耦）。
+    *   支持打开分块编辑弹窗（`parseMessagesToBlocks` / `compileBlocksToMessages`），将消息拆分为可上/下移动、修改类型、删除、新增的 `input` / `thinking` / `output` 块（文本框 `rows={6}`、`min-h-[160px]`），保存时调用 `PATCH /api/sessions/:id`。
+*   **快捷选择栏与 System Prompt 预览**:
+    *   **Model 下拉框**: 跨提供商子串模糊搜索（`normalizeSearchString` 忽略空格、换行、横杠、中英文逗号、句点、下划线与大小写），左侧显示 `displayName`、右侧 CSS 截断显示 `modelId` 并带原生 `title={modelId}` 提示；打开或关闭时清空搜索词，支持 `Escape` 关闭与 `Enter` 选中首个匹配项并把焦点归还至 `modelToggleBtnRef`，打开时将当前活跃模型滚入可视区域（`scrollIntoView({ block: 'nearest' })`）。
+    *   **Character 下拉框**: 切换全局 `activeCharacterId`。
+    *   **System Prompt 预览弹窗**: 点击 toolbar 的 `System Prompt` 按钮以无障碍弹窗（`role="dialog"`、`aria-modal="true"`）展示 `buildConstructedSystemPrompt` 生成的完整提示词并支持复制。
+    *   **Skills 下拉框**: 绑定 `settings.activeSkillIds` 的多选菜单，使用响应式宽度（`w-80 sm:w-[26rem] min-w-[300px] max-w-[90vw]`）和自适应对齐（`left-0 sm:left-auto sm:right-0`）完整展示长技能名。
+    *   **Templates 下拉框**: 拉取并追加 `/api/templates` 的模板内容至输入框并聚焦输入框。
+*   **目录侧栏集成**: 集成 `TOCSidebar.tsx`，支持桌面端鼠标拖拽调宽（`200px`–`600px`，默认 `288px`，自动记忆至 `localStorage` 的 `chat_toc_width`）、默认展开到 `H6`、监听 `#chat-scroll-container` 滚动计算当前活跃标题，并将桌面端目录显隐状态自动记忆至 `localStorage`（`chat_toc_open`）。
+*   **纯净 PDF 打印 (`executePrint`)**:
+    *   支持单条预览打印（自动前置 `<h1>Session ID: [id]</h1>`）与顶栏全会话打印（通过 `isPrintingAll` 惰性渲染 `#print-all-session-content` 以避免流式阶段额外开销）。
+    *   统一在隐藏 `iframe` 中注入全局打印样式（无 `@media print` 嵌套）：强制浅色模式（`color-scheme: light !important`）、`.katex { font-size: 0.9em; }`、`.katex .frac-line` 强制黑框黑字，确保打印对比度。
+```
+
+### 组件结构文档 / `ChatArea.tsx` — 聊天主区域 / `MessageItem` (子组件)
+
+```text
+*   **职责**: 渲染单条消息、折叠/展开 `<think>` 思考过程，以及悬停操作按钮（View、Copy、Retry、Regenerate、Continue）。
+*   **Copy（复制）**: 同时写入纯文本与富文本 HTML（`ClipboardItem`），不包含 `<think>` 思考过程。
+*   **View（查看）**: 点击 👁️ 按钮弹出全屏预览层（模型消息会附带最近一条用户问题），锁定底层滚动并支持 `Ctrl+P` 打印或 `Esc` 关闭。
+*   **Retry / Regenerate / Continue**: 分别触发对应生成操作（均通过后端 `GenerationManager` 原地处理）。
+```
+
+### 组件结构文档 / `TOCSidebar.tsx` — 目录导航侧栏
+
+```text
+**职责**:
+
+*   **AST 标题提取**: 调用 `src/lib/toc.ts`（`unified` + `remark-parse` + `remark-gfm` + `remark-math`）解析每条消息的 Markdown 标题，递归提取纯文本并剔除 `<think>` 块及非正文元素。
+*   **层级筛选与折叠**: 支持 `H1`–`H6` 层级过滤（默认 `H6`）、全部展开/折叠、按消息卡片分组展示（附带角色标签与正文摘要）。
+*   **联动定位**: 随 `#chat-scroll-container` 滚动自动展开当前活跃消息卡片、折叠非活跃卡片，并将当前活跃标题项自动滚入 TOC 可视区域；窄屏（`<768px`）下切换为滑出抽屉遮罩层。
+```
+
+### 组件结构文档 / `MarkdownRenderer.tsx` — Markdown 渲染器
+
+```text
+**职责**:
+
+*   **Markdown-to-HTML**: 使用 `react-markdown` 将 Markdown 文本安全地转换为 React 组件。
+*   **插件管线**: 集成 `remark-gfm`、`remark-math`、`remark-breaks`、`remark-squeeze-paragraphs`、`remark-cjk-friendly` 及 `rehype-raw`、`rehype-sanitize`、`rehype-katex`、`rehype-external-links`。
+*   **数学渲染**: 将 `\[...\]` / `\(...\)` 规范化为 `$$...$$` / `$...$`，统一使用 `rehype-katex` 配合 `src/lib/mathEngine.ts` 的 `SHARED_KATEX_OPTIONS` 进行同步渲染。
+*   **TOC 锚点插件**: 通过自定义 `rehypeTocHeadingIds` 插件在 rehype AST 阶段按文档顺序为标题注入确定性锚点 ID（`toc-msg-${messageId}-h-${index}`）。
+```
+
+### 组件结构文档 / `SettingsModal.tsx` — 设置弹窗
+
+```text
+**职责**: 提供一个集中界面管理所有配置，并在存在未保存子表单编辑（Provider、Model、TempModel、Character、Skill、Template 或便利贴）时通过确认弹窗拦截关闭或主保存操作（`hasUnsavedEdits`）。
+```
+
+### 组件结构文档 / `SettingsModal.tsx` — 设置弹窗 / General Tab
+
+```text
+*   **活跃模型选择 (`ActiveModelDropdown`)**: 从常规模型（按 Provider 分组）及临时模型中选择当前活跃模型。
+*   **活跃角色预览**: 显示当前激活的角色名称及其系统提示词摘要。
+*   **选项开关**: 控制 `autoScroll`、`collapseThinkingFinished`、`renderThinkingAsMarkdown`、`trimThinkingSpaces`（仅影响前端展示的思考前导空格清理）、`stripThinkingForApi`（向 API 隐藏历史思考块）以及 `userAsSystem`（以 `role: 'user'` + `<system>` 包装发送系统提示词）。
+*   **全局便利贴 (`stickyNotes`)**: 采用拟真胶带纸张卡片样式的便签面板，支持新增、编辑与删除，持久化至 `settings.json`。
+*   **危险区域操作**:
+    *   **导出为 ChatGPT 格式**: 通过分片时间弹窗（`chatgptChunks`）过滤目标更新时间之后的会话并支持编辑各时间点备注（`chatgptChunkRemarks`）；调用 `shared/chatgpt-export.ts` 生成 `All_Conversations.zip` 及各非空角色子压缩包（每个均含 `conversations.json`、`user.json`、`export_manifest.json`），导出成功后自动追加当前时间分片。
+    *   **强制清洗数据**: 调用 `/api/sessions/clean` 规范化所有会话数据。
+```
+
+### 组件结构文档 / `SettingsModal.tsx` — 设置弹窗 / Providers Tab
+
+```text
+*   **供应商管理**: 通过 `ProviderEditor` 添加、编辑、删除 `ProviderInstance`（配置类型、Base URL、API Key、Env Key、Extra Config JSON 及模型同步模式 `modelSyncType`: `none` / `json` / `v1_models`）。
+```
+
+### 组件结构文档 / `SettingsModal.tsx` — 设置弹窗 / Models Tab
+
+```text
+*   **临时模型 (Temp Models)**: 置顶区域管理独立于 Provider 的临时模型（`TempModelEditor`，强制限制 `temperature` 范围为 `0`–`2`、`maxTokens` 范围为 `1`–`1000000`）。
+*   **常规模型**: 手动配置模型按 Provider 直接展示；通过 `json` 或 `/v1/models` 同步的模型分别放入默认折叠的手风琴面板中。
+*   **底部吸底栏**: `Add Temp Model` 与 `Add Model` 按钮固定吸底停靠并预留底部留白，避免遮挡长列表末尾项。
+```
+
+### 组件结构文档 / `SettingsModal.tsx` — 设置弹窗 / Characters Tab
+
+```text
+*   **角色管理**: 添加、编辑、删除 `Character`。删除角色时弹出过继确认框，要求选择剩余角色（或置空）接管其关联会话并维护链式重映射（`characterReassignments`），主保存时通过 `api.sessions.update` 逐会话更新（带容错统计）。
+```
+
+### 组件结构文档 / `SettingsModal.tsx` — 设置弹窗 / Skills Tab
+
+```text
+*   **技能管理**: 添加、编辑、删除独立于角色的技能提示词 (`Skill`)，默认包含 `"Assistant"` 技能。
+```
+
+### 组件结构文档 / `SettingsModal.tsx` — 设置弹窗 / Templates Tab
+
+```text
+*   **模板管理**: 添加、编辑、删除聊天自动填入模板；列表按名称自动排序（`sortTemplates`），保存后通过 `/api/templates` 持久化到 `data/templates.json`。
+```
+
+### AI 供应商集成文档
+
+```text
+
+```
+
+### AI 供应商集成文档 / 供应商总览
+
+```text
+本项目内置 3 种提供商类型，均通过服务端代理调用：
+
+| 类型 | ID | 默认 Base URL | 默认 Env Key |
+|------|-------------|----------|----------|
+| Google Gemini | `google` | generativelanguage.googleapis.com/v1beta | `GEMINI_API_KEY` |
+| Nvidia NIM | `nvidia` | integrate.api.nvidia.com/v1 | `NVIDIA_API_KEY` |
+| OpenAI Compatible | `openai-compatible` | 用户配置 | `OPENAI_API_KEY` |
+
+> 用户可自行添加任意数量的 `openai-compatible` 提供商实例，也可以在 Settings 中独立配置不依赖 Provider 实体、只支持 OpenAI 兼容 API 的“临时模型 (Temp Models)”。
+```
+
+### AI 供应商集成文档 / 架构
+
+```text
+
+```
+
+### AI 供应商集成文档 / 架构 / 服务端模块
+
+```text
+- **`server/providers/built-in.ts`** — 内置提供商类型定义
+  - `BUILT_IN_PROVIDERS` 记录：存储每种内置类型的默认配置
+  
+- **`server/providers/config.ts`** — 提供商配置解析
+  - `resolveApiKey()` — 解析 API Key（优先配置项，其次环境变量，最后 `OPENAI_API_KEY` 回退）
+  - `resolveBaseURL()` — 解析 Base URL（优先配置项，其次内置默认值）
+
+- **`server/app.ts`** — 启动时模型同步 (`syncRemoteModels`)
+  - 对非 Google 提供商按 `modelSyncType`（`'none' | 'json' | 'v1_models'`）自动同步远端模型列表（旧配置若存在 `modelSource` 且未设 `modelSyncType` 则按 `'json'` 处理）
+  - 通过 `isTextGenerationModel()` 优先检查 `modelId`、`displayName`、`endpoints`、`object`/`type`/`mode` 与排除关键词，过滤 embedding、绘图、TTS/audio、moderation、rerank 等非文本生成模型
+  - `/v1/models` 模式使用 `buildProviderHeaders()` 注入配置的 `apiKey`（及 `.env` 回退），仅发送给解析后的目标端点，不会泄露给任意 URL
+  - 按 `modelId` 分组保留仍在远端目录中的既有本地模型实例（含 UUID、自定义 `displayName`、`temperature`、`maxTokens`、`reasoningEffort`、`thinkingLevel`、`extraBody`、`injectThinkingTemplate`），支持同 `modelId` 多实例；若远端已删除（或不再通过过滤）该模型，则在同步时将其从本地移除（并在必要时清空失效的 `activeModelId`）
+  - 默认展示名称由 `deriveDisplayName()` 生成：若含 `a/b` 前缀则提取末段 `b`，并附加基于提供商名称大写字母生成的缩写括号（如 `ModelScope` → `MS`、`FreeTheAI*` → `FTAI`、`AMD*` → `AMD`）
+
+- **`server/routes/chat.ts`** — 模型/提供商解析
+  - `resolveActiveModel()` — 根据 `activeModelId` 解析要使用的模型与提供商；如命中临时模型（TempModel），通过 `buildTempModelPayload()` 自动合成 `openai-compatible` 类型提供商 payload（采用显式 Base URL 与 API Key）；仅当常规 `models` 完全为空（`!settings.models?.length`）时才默认回退到首个 `TempModel`
+  - 所有生成端点（messages / retry / continue / regenerate）均无条件使用全局 `settings.json` 中的 `activeModelId`、`activeCharacterId` 与 `activeSkillIds`
+
+- **`server/providers/stream.ts`** — 流式 API 调用
+  - `streamChat()` — 统一入口，根据 `providerType` 分发到三种流式函数
+  - `streamGoogle()` — Google Gemini 专用流式调用（使用 `@google/genai`，通过 `part.thought` / `part.text` 区分推理与正文）
+  - `streamNvidia()` — Nvidia NIM 流式调用（OpenAI SDK，不启用 `reasoning_effort` 级联回退机制）
+  - `streamOpenAICompatible()` — 通用 OpenAI 兼容流式调用，支持 `reasoning_effort` 自动重试机制（若未显式指定级别，会从 `max` -> `xhigh` -> `high` 依次尝试请求，每个级别失败后重试一次。若抛出 401、403、404 等严重配置或不存在错误，则立即停止并向上抛出；若抛出与 `reasoning_effort` 相关的 400 或 422 错误，则立刻停止重试尝试并直接回退调用无 `reasoning_effort` 参数的模型流；若检测到 429 速率限制，也会立即向上抛出错误以提升用户体验）
+  - 历史裁剪与 System Prompt 注入：最多截取最近 40 条消息并剔除开头非 `user` 角色消息以确保交替轮次合法；当 `userAsSystem` 开启时，不设置原生 `system` role 或 `systemInstruction`，而是将系统提示词包装为 `<system>...</system>` 作为 `role: 'user'` 消息置于历史最前方
+  - 外部提供商 API 异常或级联重试失败通过 `console.warn` 记录日志，以区分外部连接/配额问题与内部应用错误
+  - `StreamRequest` / `StreamChunk` 类型定义
+```
+
+### AI 供应商集成文档 / 架构 / 前端统一客户端
+
+```text
+- **`src/lib/api.ts`** — 统一 API 客户端
+  - `api.settings` — 设置读写
+  - `api.sessions` — 会话 CRUD
+  - `api.chat` — 消息发送、停止、重试、继续
+  - `api.providers` — 获取内置提供商类型列表和模型列表
+  - `api.subscribeGeneration()` — SSE 订阅生成进度
+```
+
+### AI 供应商集成文档 / Google Gemini
+
+```text
+- **SDK**：`@google/genai`
+- **特殊功能**：
+  - Thinking Level 配置（minimal/low/medium/high/xhigh）
+  - `includeThoughts: true` 确保思考过程可见
+  - 流式响应 + 思考过程分段（`part.thought` 标记）
+```
+
+### AI 供应商集成文档 / Nvidia NIM
+
+```text
+- **SDK**：OpenAI SDK
+- **Base URL**：`https://integrate.api.nvidia.com/v1`
+- **特殊功能**：支持 `extraBody` 透传（如 `chat_template_kwargs`）
+- **推理过程**：通过 `delta.reasoning` 或 `delta.reasoning_content` 字段检测
+- **推理强度配置**：不启用 `reasoning_effort` 级联回退机制或自动参数注入。在未显式设置 `reasoning_effort` 时，默认进行无 `reasoning_effort` 参数的请求；若用户显式配置了 `reasoning_effort`（例如 Kimi K2.6），则依然会直接遵循该显式配置发出请求。
+```
+
+### AI 供应商集成文档 / OpenAI Compatible
+
+```text
+- **SDK**：OpenAI SDK
+- **用途**：支持任意 OpenAI 兼容 API 端点
+- **配置方式**：在 Settings → Providers tab 中手动填写名称、Base URL、API Key、Env Key Prefix
+```
+
+### AI 供应商集成文档 / SSE 流式协议
+
+```text
+前端通过 `EventSource` 订阅 `/api/sessions/:id/generation`，服务端发送以下事件：
+
+event: delta
+data: {"content": "完整内容（含思考过程包装）"}
+
+event: done
+data: {"content": "最终内容"}
+
+event: error
+data: {"message": "错误信息"}
+
+event: stopped
+data: {}
+
+**标题生成**：当新建会话时，服务端同步生成标题（使用 `unicodeit` + `markdown-to-txt` 转换 Markdown 为 Plain Text）。标题生成后立即保存到 session.json。
+```
+
+### AI 供应商集成文档 / 环境变量汇总
+
+```text
+GEMINI_API_KEY=          # Google Gemini
+NVIDIA_API_KEY=          # Nvidia NIM
+OPENAI_API_KEY=          # 通用回退（所有 OpenAI 兼容供应商）
+
+> 所有 API Key 均在服务端读取（通过 dotenv），前端不暴露任何 Key。
+> API Key 解析优先级：Providers 配置中的 API Key > 配置中的 Env Key 对应的环境变量 > 供应商默认环境变量（如 `GEMINI_API_KEY`）> `OPENAI_API_KEY` 回退。
 ```
 
 ### 数据模型与存储
@@ -713,133 +910,6 @@ interface ChatGPTConversation {
 > - 分片时间过滤支持基于 `settings.chatgptChunks` 仅导出更新于指定 ISO 时间戳及之后的会话，并忽略无会话命中的角色子压缩包；导出成功后自动追加新分片时间戳。
 ```
 
-### AI 供应商集成文档
-
-```text
-
-```
-
-### AI 供应商集成文档 / 供应商总览
-
-```text
-本项目内置 3 种提供商类型，均通过服务端代理调用：
-
-| 类型 | ID | 默认 Base URL | 默认 Env Key |
-|------|-------------|----------|----------|
-| Google Gemini | `google` | generativelanguage.googleapis.com/v1beta | `GEMINI_API_KEY` |
-| Nvidia NIM | `nvidia` | integrate.api.nvidia.com/v1 | `NVIDIA_API_KEY` |
-| OpenAI Compatible | `openai-compatible` | 用户配置 | `OPENAI_API_KEY` |
-
-> 用户可自行添加任意数量的 `openai-compatible` 提供商实例，也可以在 Settings 中独立配置不依赖 Provider 实体、只支持 OpenAI 兼容 API 的“临时模型 (Temp Models)”。
-```
-
-### AI 供应商集成文档 / 架构
-
-```text
-
-```
-
-### AI 供应商集成文档 / 架构 / 服务端模块
-
-```text
-- **`server/providers/built-in.ts`** — 内置提供商类型定义
-  - `BUILT_IN_PROVIDERS` 记录：存储每种内置类型的默认配置
-  
-- **`server/providers/config.ts`** — 提供商配置解析
-  - `resolveApiKey()` — 解析 API Key（优先配置项，其次环境变量，最后 `OPENAI_API_KEY` 回退）
-  - `resolveBaseURL()` — 解析 Base URL（优先配置项，其次内置默认值）
-
-- **`server/app.ts`** — 启动时模型同步 (`syncRemoteModels`)
-  - 对非 Google 提供商按 `modelSyncType`（`'none' | 'json' | 'v1_models'`）自动同步远端模型列表（旧配置若存在 `modelSource` 且未设 `modelSyncType` 则按 `'json'` 处理）
-  - 通过 `isTextGenerationModel()` 优先检查 `modelId`、`displayName`、`endpoints`、`object`/`type`/`mode` 与排除关键词，过滤 embedding、绘图、TTS/audio、moderation、rerank 等非文本生成模型
-  - `/v1/models` 模式使用 `buildProviderHeaders()` 注入配置的 `apiKey`（及 `.env` 回退），仅发送给解析后的目标端点，不会泄露给任意 URL
-  - 按 `modelId` 分组保留现有本地模型实例（含 UUID、自定义 `displayName`、`temperature`、`maxTokens`、`reasoningEffort`、`thinkingLevel`、`extraBody`、`injectThinkingTemplate`），支持同 `modelId` 多实例；若本地已有未在远端返回但用户自定义过名称或参数的模型也会予以保留
-  - 默认展示名称由 `deriveDisplayName()` 生成：若含 `a/b` 前缀则提取末段 `b`，并附加基于提供商名称大写字母生成的缩写括号（如 `ModelScope` → `MS`、`FreeTheAI*` → `FTAI`、`AMD*` → `AMD`）
-
-- **`server/routes/chat.ts`** — 模型/提供商解析
-  - `resolveActiveModel()` — 根据 `activeModelId` 解析要使用的模型与提供商；如命中临时模型（TempModel），通过 `buildTempModelPayload()` 自动合成 `openai-compatible` 类型提供商 payload（采用显式 Base URL 与 API Key）；仅当常规 `models` 完全为空（`!settings.models?.length`）时才默认回退到首个 `TempModel`
-  - 所有生成端点（messages / retry / continue / regenerate）均无条件使用全局 `settings.json` 中的 `activeModelId`、`activeCharacterId` 与 `activeSkillIds`
-
-- **`server/providers/stream.ts`** — 流式 API 调用
-  - `streamChat()` — 统一入口，根据 `providerType` 分发到三种流式函数
-  - `streamGoogle()` — Google Gemini 专用流式调用（使用 `@google/genai`，通过 `part.thought` / `part.text` 区分推理与正文）
-  - `streamNvidia()` — Nvidia NIM 流式调用（OpenAI SDK，不启用 `reasoning_effort` 级联回退机制）
-  - `streamOpenAICompatible()` — 通用 OpenAI 兼容流式调用，支持 `reasoning_effort` 自动重试机制（若未显式指定级别，会从 `max` -> `xhigh` -> `high` 依次尝试请求，每个级别失败后重试一次。若抛出 401、403、404 等严重配置或不存在错误，则立即停止并向上抛出；若抛出与 `reasoning_effort` 相关的 400 或 422 错误，则立刻停止重试尝试并直接回退调用无 `reasoning_effort` 参数的模型流；若检测到 429 速率限制，也会立即向上抛出错误以提升用户体验）
-  - 历史裁剪与 System Prompt 注入：最多截取最近 40 条消息并剔除开头非 `user` 角色消息以确保交替轮次合法；当 `userAsSystem` 开启时，不设置原生 `system` role 或 `systemInstruction`，而是将系统提示词包装为 `<system>...</system>` 作为 `role: 'user'` 消息置于历史最前方
-  - 外部提供商 API 异常或级联重试失败通过 `console.warn` 记录日志，以区分外部连接/配额问题与内部应用错误
-  - `StreamRequest` / `StreamChunk` 类型定义
-```
-
-### AI 供应商集成文档 / 架构 / 前端统一客户端
-
-```text
-- **`src/lib/api.ts`** — 统一 API 客户端
-  - `api.settings` — 设置读写
-  - `api.sessions` — 会话 CRUD
-  - `api.chat` — 消息发送、停止、重试、继续
-  - `api.providers` — 获取内置提供商类型列表和模型列表
-  - `api.subscribeGeneration()` — SSE 订阅生成进度
-```
-
-### AI 供应商集成文档 / Google Gemini
-
-```text
-- **SDK**：`@google/genai`
-- **特殊功能**：
-  - Thinking Level 配置（minimal/low/medium/high/xhigh）
-  - `includeThoughts: true` 确保思考过程可见
-  - 流式响应 + 思考过程分段（`part.thought` 标记）
-```
-
-### AI 供应商集成文档 / Nvidia NIM
-
-```text
-- **SDK**：OpenAI SDK
-- **Base URL**：`https://integrate.api.nvidia.com/v1`
-- **特殊功能**：支持 `extraBody` 透传（如 `chat_template_kwargs`）
-- **推理过程**：通过 `delta.reasoning` 或 `delta.reasoning_content` 字段检测
-- **推理强度配置**：不启用 `reasoning_effort` 级联回退机制或自动参数注入。在未显式设置 `reasoning_effort` 时，默认进行无 `reasoning_effort` 参数的请求；若用户显式配置了 `reasoning_effort`（例如 Kimi K2.6），则依然会直接遵循该显式配置发出请求。
-```
-
-### AI 供应商集成文档 / OpenAI Compatible
-
-```text
-- **SDK**：OpenAI SDK
-- **用途**：支持任意 OpenAI 兼容 API 端点
-- **配置方式**：在 Settings → Providers tab 中手动填写名称、Base URL、API Key、Env Key Prefix
-```
-
-### AI 供应商集成文档 / SSE 流式协议
-
-```text
-前端通过 `EventSource` 订阅 `/api/sessions/:id/generation`，服务端发送以下事件：
-
-event: delta
-data: {"content": "完整内容（含思考过程包装）"}
-
-event: done
-data: {"content": "最终内容"}
-
-event: error
-data: {"message": "错误信息"}
-
-event: stopped
-data: {}
-
-**标题生成**：当新建会话时，服务端同步生成标题（使用 `unicodeit` + `markdown-to-txt` 转换 Markdown 为 Plain Text）。标题生成后立即保存到 session.json。
-```
-
-### AI 供应商集成文档 / 环境变量汇总
-
-```text
-GEMINI_API_KEY=          # Google Gemini
-NVIDIA_API_KEY=          # Nvidia NIM
-OPENAI_API_KEY=          # 通用回退（所有 OpenAI 兼容供应商）
-
-> 所有 API Key 均在服务端读取（通过 dotenv），前端不暴露任何 Key。
-> API Key 解析优先级：Providers 配置中的 API Key > 配置中的 Env Key 对应的环境变量 > 供应商默认环境变量（如 `GEMINI_API_KEY`）> `OPENAI_API_KEY` 回退。
-```
-
 ### 技术栈详情
 
 ```text
@@ -974,198 +1044,128 @@ bun run clean         # 清除 dist、dist-server、dist-compile、release 目�
 2. **默认库字体与中文排版**: 数学符号保持 KaTeX 原生默认字体；`src/fonts/` 保留中文全角引号子集（`FullWidthQuotes`），`.katex .cjk_fallback` 强制回退至 `--font-main`。
 ```
 
-### 组件结构文档
+### 文件结构
 
 ```text
-
+ai-math-chat-studio/
+├── .env                      # 环境变量（不提交）
+├── .env.example              # 环境变量模板
+├── .github/
+│   └── workflows/
+│       ├── bun.yml           # TypeScript/Prettier 检查与 bundle/exe 构建工作流
+│       └── deploy.yml        # 推送 desktop 时同步 context7 与 main 分支
+├── .gitignore
+├── .gitignore-main-append    # sync-main.ts 合并到 main 分支 .gitignore 的附加规则
+├── .prettierignore           # Prettier 忽略文件
+├── AGENTS.md                 # AI 开发指导文件
+├── docs/                     # 项目文档
+│   ├── architecture.md       # 架构概览
+│   ├── api-providers.md      # AI 供应商集成
+│   ├── components.md         # 组件结构
+│   ├── data-models.md        # 数据模型
+│   ├── tech-stack.md         # 技术栈
+│   ├── linting-and-quality.md # 代码质量指南
+│   └── file-structure.md     # 本文件
+├── data/                     # 本地数据存储（不提交至 main）
+│   ├── settings.json         # 用户通用设置
+│   ├── providers.json        # 提供商数据
+│   ├── models.json           # 模型数据
+│   ├── temp-models.json      # 临时模型数据（已 Git 忽略）
+│   ├── characters.json       # 角色数据
+│   ├── skills.json           # 技能数据
+│   ├── templates.json        # 聊天自动填入模板设置
+│   ├── sessions/             # 会话数据
+│   └── log/                  # 日志数据 (YYYY-MM-DD.log)
+├── index.html                # SPA 入口 HTML
+├── scripts/                  # 构建与辅助脚本
+│   ├── build-bundle.ts       # 打包构建
+│   ├── build-bun-compile.ts  # bun compile 可执行文件构建
+│   ├── create-server-entry.ts # 生成服务端入口
+│   ├── prepare-context7.ts   # Context7 预处理
+│   ├── sync-context7.ts      # Context7 同步至 context7 分支
+│   └── sync-main.ts          # 同步仓库状态至 main 分支（作者 RainPPR + GitHub Actions bot 协作）
+├── package.json              # 项目依赖和脚本
+├── bun.lock                  # Bun 依赖锁定文件
+├── server.ts                 # 入口文件（import 'dotenv/config' + startApp()）
+├── server/                   # 后端模块
+│   ├── app.ts                # Express 5 应用组装，启动模型同步与路由挂载
+│   ├── vite-helper.ts        # Vite 开发服务器辅助
+│   ├── lib/
+│   │   └── settings-helper.ts # 分拆设置加载、透明迁移与原子保存
+│   ├── providers/            # AI 供应商相关
+│   │   ├── built-in.ts       # 内置提供商类型定义
+│   │   ├── config.ts         # 提供商配置解析（apiKey、baseURL）
+│   │   └── stream.ts         # 流式 API 调用（Google / Nvidia / OpenAI 兼容）
+│   ├── routes/               # API 路由
+│   │   ├── settings.ts       # /api/settings GET/PUT
+│   │   ├── templates.ts      # /api/templates GET/PUT
+│   │   ├── sessions.ts       # /api/sessions CRUD、duplicate、clean
+│   │   ├── chat.ts           # /api/sessions/:id/messages, generation, retry, continue, regenerate
+│   │   └── models.ts         # /api/providers, POST /api/providers/:type/models
+│   └── services/             # 核心服务
+│       ├── generation-manager.ts # GenerationManager：生成任务生命周期、SSE 订阅
+│       └── logger.ts         # 日志服务：拦截 console 输出并持久化到 data/log/
+├── shared/                   # 前后端共享的纯函数模块
+│   ├── chatgpt-export.ts     # ChatGPT 导出包构造（conversations.json / user.json / export_manifest.json）
+│   ├── skills.ts             # 技能定义与默认技能
+│   ├── sorting.ts            # 通用按名称/模型 ID 自动排序工具
+│   ├── system-prompt.ts      # 系统提示词拼装与 FORMAT_INSTRUCTIONS
+│   └── thinking.ts           # <think> 块解析、剥离与搜索归一化工具
+├── src/
+│   ├── App.tsx               # 主应用组件（状态管理中心）
+│   ├── main.tsx              # React 入口
+│   ├── index.css             # Tailwind 导入与 KaTeX / CJK 字体回退样式
+│   ├── types.ts              # TypeScript 类型定义
+│   ├── vite-env.d.ts         # Vite 类型声明
+│   ├── fonts/                # 中文排版子集字体（Noto Sans SC / Noto Serif SC）
+│   ├── components/
+│   │   ├── BatchExportModal.tsx # 批量多选会话导出为 .md/.txt ZIP 弹窗
+│   │   ├── ChatArea.tsx      # 聊天区域（SSE 订阅 + 消息列表 + 输入/编辑/打印弹窗）
+│   │   ├── MarkdownRenderer.tsx # Markdown + KaTeX + TOC 锚点渲染器
+│   │   ├── SettingsModal.tsx # 设置弹窗（General / Providers / Models / Characters / Skills / Templates）
+│   │   ├── Sidebar.tsx       # 左侧栏（会话列表、全文检索、批量导出、加星）
+│   │   └── TOCSidebar.tsx    # 右侧可调宽目录导航栏
+│   └── lib/
+│       ├── api.ts            # 统一 API 客户端（REST + SSE 订阅）
+│       ├── mathEngine.ts     # KaTeX 共享选项与中央宏定义
+│       ├── toc.ts            # 基于 unified/remark 的 Markdown AST 目录提取
+│       └── utils.ts          # cn() 样式合并工具
+├── tsconfig.json             # TypeScript 配置
+└── vite.config.ts            # Vite 构建配置
 ```
 
-### 组件结构文档 / 组件树
+### 文件结构 / 关键文件说明
 
 ```text
-graph TD
-    App[App.tsx]
-    subgraph App Children
-        Sidebar[Sidebar.tsx]
-        ChatArea[ChatArea.tsx]
-        SettingsModal[SettingsModal.tsx]
-    end
-
-    App --> Sidebar
-    App --> ChatArea
-    App --> SettingsModal
-
-    subgraph Sidebar Children
-        BatchExportModal[BatchExportModal.tsx]
-    end
-
-    subgraph ChatArea Children
-        MessageItem[MessageItem]
-        TOCSidebar[TOCSidebar.tsx]
-    end
-
-    subgraph MessageItem Children
-        MarkdownRenderer[MarkdownRenderer.tsx]
-    end
-
-    subgraph SettingsModal Children
-        ActiveModelDropdown[ActiveModelDropdown]
-        ProviderEditor[ProviderEditor]
-        ModelEditor[ModelEditor]
-        TempModelEditor[TempModelEditor]
-    end
-
-    Sidebar --> BatchExportModal
-    ChatArea --> MessageItem
-    ChatArea --> TOCSidebar
-    MessageItem --> MarkdownRenderer
-    SettingsModal --> ActiveModelDropdown
-    SettingsModal --> ProviderEditor
-    SettingsModal --> ModelEditor
-    SettingsModal --> TempModelEditor
-```
-
-### 组件结构文档 / `App.tsx` — 状态管理中心
-
-```text
-**职责**:
-
-*   **状态中心**: 作为整个应用的顶层组件，管理所有核心状态，包括 `sessions`、`currentSessionId`、`unsavedSessionIds`、`settings`、`templates`、`isSettingsOpen`、per-session `generatingSessions` 与 `stoppingSessions`。
-*   **数据获取**: 启动时并行拉取 `sessions`、`settings`、`templates` 与正在运行的生成任务列表（`getRunningSessions`）。
-*   **未保存会话管理**: 使用 `unsavedSessionIds` Set 跟踪本地尚未发送消息的新建会话，`handleNewChat` 复用既有未保存会话；`handleDeleteChat` 会停止生成流（`api.chat.stop(id)`），对已落盘会话调用 `api.sessions.delete(id)`，并清理本地草稿与加星记录。
-*   **设置持久化与生成同步**: 共享状态变更通过 `updateGlobalSettings` 串行进入 `settingsSaveQueue`；在发起任何生成操作（`handleSendMessage`、`handleRetry`、`handleContinue`、`handleRegenerate`）前调用 `awaitSettledSettingsSave()`，确保最新设置已完整写入磁盘再由后端解析。
-*   **角色过继同步**: `handleSaveSettings` 在保存设置后重新拉取服务端会话列表，同时保留本地未保存会话并根据 `characterReassignments`（或回退到 `activeCharacterId`）更新其 `characterId`。
-*   **关闭拦截**: 注册全局 `window` `beforeunload` 监听器，在关闭标签页或刷新浏览器前提示确认。
-*   **左侧栏宽度记忆**: 桌面端拖拽调整左侧栏宽度（`180px`–`480px`，默认 `256px`）后，自动记忆至 `localStorage`（`chat_sidebar_width`）。
-```
-
-### 组件结构文档 / `Sidebar.tsx` — 左侧栏
-
-```text
-**职责**:
-
-*   **会话列表与分组**: 按更新时间倒序展示并按日期分组（今天 / 昨天 / 近7天日期 / 最近一个月 / 过去一年 / 更早）。
-*   **分类过滤**: 在会话列表上方提供角色选择器，允许用户按 `session.characterId` 过滤会话。
-*   **常规与全文搜索**:
-    *   默认实时按标题或会话 ID 过滤（忽略空白与大小写）。
-    *   点击输入框内的全文搜索按钮（或非空输入回车）进入全文搜索模式，调用 `normalizeForSearch`（忽略大小写、所有空白及 `<think>` 块）异步分批检索所有会话正文，显示进度条并锁定输入；通过 `activeSearchIdRef` 使过期的异步扫描失效，关闭/退出全文搜索时弹出确认弹窗。
-*   **批量导出模式**: 切换批量选择模式后可多选会话并打开 `BatchExportModal.tsx` 导出压缩包。
-*   **加星功能 (Starring)**: 支持黄、红、蓝、绿、橙五种预设颜色（`settings.starredSessions`），有加星会话时在顶部展示可折叠的「已加星会话」分组。
-*   **用户交互**: 切换、新建、复制、删除、加星会话，以及打开设置模态框。
-```
-
-### 组件结构文档 / `BatchExportModal.tsx` — 批量导出弹窗
-
-```text
-**职责**:
-
-*   **多选打包导出**: 接收 `selectedSessionIds`，逐一通过 `api.sessions.get(id)`（失败回退内存列表）拉取完整会话并使用 `JSZip` 打包为 `batch_export_YYYYMMDD_HHMMSS.zip`。
-*   **格式与思考开关**: 支持 Markdown（`.md`，含 `# 标题` 与 `### User/AI`）和纯文本（`.txt`，无 `#`/`###` 标题符号，使用 `[User]`/`[AI]`），并支持选择保留或通过 `stripThinking` 移除 `<think>` 块。
-*   **完整性校验**: 收集拉取失败的会话 ID，若存在失败项则中止打包并提示错误，避免生成不完整的导出包。
-```
-
-### 组件结构文档 / `ChatArea.tsx` — 聊天主区域
-
-```text
-**职责**:
-
-*   **消息显示与续写平滑更新**: 渲染会话消息列表，订阅 SSE (`delta`、`done`、`error`、`stopped`)。当处于生成中且末尾已存在 `model` 消息（Continue / Regenerate 场景）时，直接原地更新最后一条消息内容，避免重复块或布局跳动。
-*   **草稿持久化**: 将未发送的输入内容以 500ms 防抖保存至 `localStorage` 的 `chat_drafts`（7 天过期）；New Chat 与未保存会话使用专用键 `NEW_CHAT_DRAFT_KEY = '__new_chat_draft__'`。在组件卸载/会话切换时立即 flush，在发送消息或删除会话时清除。
-*   **输入与放大编辑弹窗**:
-    *   主输入框支持 `Ctrl+Enter` 发送、`Enter`/`Shift+Enter` 换行，并显示估算 Token 与字符数。默认与最小高度均为 `44px`（单行高度），不随输入内容自动伸缩；鼠标指向输入框顶部边缘即可上下拖动调整高度（上限 `60vh`），松手后自动记忆至 `localStorage`（`chat_input_height`）。
-    *   点击 `Maximize2` 按钮打开左右分栏放大编辑弹窗（左侧代码/Markdown `textarea`，右侧经 `useDeferredValue` 延迟优化的 `MarkdownRenderer` 实时预览）。文本框内按 `Tab` 插入两个空格（优先使用 `document.execCommand('insertText')` 并提供手动选区回退）；弹窗内其它可聚焦元素使用 `Tab` 焦点陷阱，`Esc` 或 `Minimize2` 关闭后焦点恢复至打开按钮；弹窗内禁止直接发送消息以防长内容误发。
-*   **会话级编辑与角色标记**:
-    *   顶栏展示并允许修改当前会话的 `characterId`（通过 `onUpdateSessionCharacter` 更新会话本身，与全局 `settings.activeCharacterId` 完全解耦）。
-    *   支持打开分块编辑弹窗（`parseMessagesToBlocks` / `compileBlocksToMessages`），将消息拆分为可上/下移动、修改类型、删除、新增的 `input` / `thinking` / `output` 块（文本框 `rows={6}`、`min-h-[160px]`），保存时调用 `PATCH /api/sessions/:id`。
-*   **快捷选择栏与 System Prompt 预览**:
-    *   **Model 下拉框**: 跨提供商子串模糊搜索（`normalizeSearchString` 忽略空格、换行、横杠、中英文逗号、句点、下划线与大小写），左侧显示 `displayName`、右侧 CSS 截断显示 `modelId` 并带原生 `title={modelId}` 提示；打开或关闭时清空搜索词，支持 `Escape` 关闭与 `Enter` 选中首个匹配项并把焦点归还至 `modelToggleBtnRef`，打开时将当前活跃模型滚入可视区域（`scrollIntoView({ block: 'nearest' })`）。
-    *   **Character 下拉框**: 切换全局 `activeCharacterId`。
-    *   **System Prompt 预览弹窗**: 点击 toolbar 的 `System Prompt` 按钮以无障碍弹窗（`role="dialog"`、`aria-modal="true"`）展示 `buildConstructedSystemPrompt` 生成的完整提示词并支持复制。
-    *   **Skills 下拉框**: 绑定 `settings.activeSkillIds` 的多选菜单，使用响应式宽度（`w-80 sm:w-[26rem] min-w-[300px] max-w-[90vw]`）和自适应对齐（`left-0 sm:left-auto sm:right-0`）完整展示长技能名。
-    *   **Templates 下拉框**: 拉取并追加 `/api/templates` 的模板内容至输入框并聚焦输入框。
-*   **目录侧栏集成**: 集成 `TOCSidebar.tsx`，支持桌面端鼠标拖拽调宽（`200px`–`600px`，默认 `288px`，自动记忆至 `localStorage` 的 `chat_toc_width`）、默认展开到 `H6`、监听 `#chat-scroll-container` 滚动计算当前活跃标题，并将桌面端目录显隐状态自动记忆至 `localStorage`（`chat_toc_open`）。
-*   **纯净 PDF 打印 (`executePrint`)**:
-    *   支持单条预览打印（自动前置 `<h1>Session ID: [id]</h1>`）与顶栏全会话打印（通过 `isPrintingAll` 惰性渲染 `#print-all-session-content` 以避免流式阶段额外开销）。
-    *   统一在隐藏 `iframe` 中注入全局打印样式（无 `@media print` 嵌套）：强制浅色模式（`color-scheme: light !important`）、`.katex { font-size: 0.9em; }`、`.katex .frac-line` 强制黑框黑字，确保打印对比度。
-```
-
-### 组件结构文档 / `ChatArea.tsx` — 聊天主区域 / `MessageItem` (子组件)
-
-```text
-*   **职责**: 渲染单条消息、折叠/展开 `<think>` 思考过程，以及悬停操作按钮（View、Copy、Retry、Regenerate、Continue）。
-*   **Copy（复制）**: 同时写入纯文本与富文本 HTML（`ClipboardItem`），不包含 `<think>` 思考过程。
-*   **View（查看）**: 点击 👁️ 按钮弹出全屏预览层（模型消息会附带最近一条用户问题），锁定底层滚动并支持 `Ctrl+P` 打印或 `Esc` 关闭。
-*   **Retry / Regenerate / Continue**: 分别触发对应生成操作（均通过后端 `GenerationManager` 原地处理）。
-```
-
-### 组件结构文档 / `TOCSidebar.tsx` — 目录导航侧栏
-
-```text
-**职责**:
-
-*   **AST 标题提取**: 调用 `src/lib/toc.ts`（`unified` + `remark-parse` + `remark-gfm` + `remark-math`）解析每条消息的 Markdown 标题，递归提取纯文本并剔除 `<think>` 块及非正文元素。
-*   **层级筛选与折叠**: 支持 `H1`–`H6` 层级过滤（默认 `H6`）、全部展开/折叠、按消息卡片分组展示（附带角色标签与正文摘要）。
-*   **联动定位**: 随 `#chat-scroll-container` 滚动自动展开当前活跃消息卡片、折叠非活跃卡片，并将当前活跃标题项自动滚入 TOC 可视区域；窄屏（`<768px`）下切换为滑出抽屉遮罩层。
-```
-
-### 组件结构文档 / `MarkdownRenderer.tsx` — Markdown 渲染器
-
-```text
-**职责**:
-
-*   **Markdown-to-HTML**: 使用 `react-markdown` 将 Markdown 文本安全地转换为 React 组件。
-*   **插件管线**: 集成 `remark-gfm`、`remark-math`、`remark-breaks`、`remark-squeeze-paragraphs`、`remark-cjk-friendly` 及 `rehype-raw`、`rehype-sanitize`、`rehype-katex`、`rehype-external-links`。
-*   **数学渲染**: 将 `\[...\]` / `\(...\)` 规范化为 `$$...$$` / `$...$`，统一使用 `rehype-katex` 配合 `src/lib/mathEngine.ts` 的 `SHARED_KATEX_OPTIONS` 进行同步渲染。
-*   **TOC 锚点插件**: 通过自定义 `rehypeTocHeadingIds` 插件在 rehype AST 阶段按文档顺序为标题注入确定性锚点 ID（`toc-msg-${messageId}-h-${index}`）。
-```
-
-### 组件结构文档 / `SettingsModal.tsx` — 设置弹窗
-
-```text
-**职责**: 提供一个集中界面管理所有配置，并在存在未保存子表单编辑（Provider、Model、TempModel、Character、Skill、Template 或便利贴）时通过确认弹窗拦截关闭或主保存操作（`hasUnsavedEdits`）。
-```
-
-### 组件结构文档 / `SettingsModal.tsx` — 设置弹窗 / General Tab
-
-```text
-*   **活跃模型选择 (`ActiveModelDropdown`)**: 从常规模型（按 Provider 分组）及临时模型中选择当前活跃模型。
-*   **活跃角色预览**: 显示当前激活的角色名称及其系统提示词摘要。
-*   **选项开关**: 控制 `autoScroll`、`collapseThinkingFinished`、`renderThinkingAsMarkdown`、`trimThinkingSpaces`（仅影响前端展示的思考前导空格清理）、`stripThinkingForApi`（向 API 隐藏历史思考块）以及 `userAsSystem`（以 `role: 'user'` + `<system>` 包装发送系统提示词）。
-*   **全局便利贴 (`stickyNotes`)**: 采用拟真胶带纸张卡片样式的便签面板，支持新增、编辑与删除，持久化至 `settings.json`。
-*   **危险区域操作**:
-    *   **导出为 ChatGPT 格式**: 通过分片时间弹窗（`chatgptChunks`）过滤目标更新时间之后的会话并支持编辑各时间点备注（`chatgptChunkRemarks`）；调用 `shared/chatgpt-export.ts` 生成 `All_Conversations.zip` 及各非空角色子压缩包（每个均含 `conversations.json`、`user.json`、`export_manifest.json`），导出成功后自动追加当前时间分片。
-    *   **强制清洗数据**: 调用 `/api/sessions/clean` 规范化所有会话数据。
-```
-
-### 组件结构文档 / `SettingsModal.tsx` — 设置弹窗 / Providers Tab
-
-```text
-*   **供应商管理**: 通过 `ProviderEditor` 添加、编辑、删除 `ProviderInstance`（配置类型、Base URL、API Key、Env Key、Extra Config JSON 及模型同步模式 `modelSyncType`: `none` / `json` / `v1_models`）。
-```
-
-### 组件结构文档 / `SettingsModal.tsx` — 设置弹窗 / Models Tab
-
-```text
-*   **临时模型 (Temp Models)**: 置顶区域管理独立于 Provider 的临时模型（`TempModelEditor`，强制限制 `temperature` 范围为 `0`–`2`、`maxTokens` 范围为 `1`–`1000000`）。
-*   **常规模型**: 手动配置模型按 Provider 直接展示；通过 `json` 或 `/v1/models` 同步的模型分别放入默认折叠的手风琴面板中。
-*   **底部吸底栏**: `Add Temp Model` 与 `Add Model` 按钮固定吸底停靠并预留底部留白，避免遮挡长列表末尾项。
-```
-
-### 组件结构文档 / `SettingsModal.tsx` — 设置弹窗 / Characters Tab
-
-```text
-*   **角色管理**: 添加、编辑、删除 `Character`。删除角色时弹出过继确认框，要求选择剩余角色（或置空）接管其关联会话并维护链式重映射（`characterReassignments`），主保存时通过 `api.sessions.update` 逐会话更新（带容错统计）。
-```
-
-### 组件结构文档 / `SettingsModal.tsx` — 设置弹窗 / Skills Tab
-
-```text
-*   **技能管理**: 添加、编辑、删除独立于角色的技能提示词 (`Skill`)，默认包含 `"Assistant"` 技能。
-```
-
-### 组件结构文档 / `SettingsModal.tsx` — 设置弹窗 / Templates Tab
-
-```text
-*   **模板管理**: 添加、编辑、删除聊天自动填入模板；列表按名称自动排序（`sortTemplates`），保存后通过 `/api/templates` 持久化到 `data/templates.json`。
+| 文件 | 职责 |
+|------|------|
+| `server.ts` | 入口文件，`import 'dotenv/config'` + `startApp()` |
+| `server/app.ts` | Express 5 应用组装，执行 `syncRemoteModels`，挂载路由，创建 `GenerationManager` |
+| `server/lib/settings-helper.ts` | 设置文件分拆读写（`settings.json` 与 5 个列表 JSON）、旧字段迁移及原子写入 |
+| `server/providers/built-in.ts` | 内置 3 种提供商类型定义（google / nvidia / openai-compatible） |
+| `server/providers/config.ts` | 提供商配置解析（apiKey、baseURL、envKey） |
+| `server/providers/stream.ts` | 流式 API 调用（Google / Nvidia / OpenAI 兼容） |
+| `server/services/generation-manager.ts` | **核心服务**：`GenerationManager` 管理生成任务生命周期、SSE 订阅、并发、取消 |
+| `server/services/logger.ts` | **日志服务**：拦截 console 输出并持久化到 `data/log/` |
+| `server/routes/chat.ts` | POST messages、GET generation（SSE）、DELETE stop、POST retry/continue/regenerate |
+| `server/routes/settings.ts` | `/api/settings` GET/PUT |
+| `server/routes/templates.ts` | `/api/templates` GET/PUT |
+| `server/routes/sessions.ts` | `/api/sessions` GET/GET/:id/PATCH/:id/DELETE/:id/duplicate/clean |
+| `server/routes/models.ts` | GET `/api/providers`、POST `/api/providers/:type/models` |
+| `shared/chatgpt-export.ts` | ChatGPT 导出包构造器（`buildChatGPTConversation`、`buildChatGPTBundleFiles`） |
+| `shared/sorting.ts` | 配置列表自动排序函数（`sortByName`、`sortModels` 等） |
+| `shared/system-prompt.ts` | 系统提示词组合与 `FORMAT_INSTRUCTIONS` |
+| `shared/thinking.ts` | `<think>` 提取、剥离与搜索归一化工具 |
+| `src/App.tsx` | 状态管理、未保存会话追踪、`settingsSaveQueue` 同步、per-session generating 状态 |
+| `src/lib/api.ts` | 统一 API 客户端，封装 REST 调用和 SSE 订阅逻辑 |
+| `src/lib/mathEngine.ts` | KaTeX `SHARED_KATEX_OPTIONS` 与 `CENTRAL_MACROS` |
+| `src/lib/toc.ts` | 基于 Markdown AST 的标题提取与清理 |
+| `src/components/ChatArea.tsx` | 聊天 UI、草稿存储、放大编辑弹窗、分块编辑、目录联动与纯净打印 |
+| `src/components/TOCSidebar.tsx` | 目录导航栏，支持层级过滤、滚动高亮联动与移动端抽屉 |
+| `src/components/BatchExportModal.tsx` | 多选会话打包导出 `.md` / `.txt` 压缩包 |
+| `src/components/SettingsModal.tsx` | 设置弹窗（General / Providers / Models / Characters / Skills / Templates） |
+| `src/components/Sidebar.tsx` | 左侧栏 UI，支持角色过滤、全文搜索、批量导出与会话加星 |
+| `src/components/MarkdownRenderer.tsx` | Markdown 渲染管线，集成 KaTeX 与 `rehypeTocHeadingIds` |
+| `src/types.ts` | TypeScript 接口定义（`ProviderInstance`, `ModelInstance`, `TempModel`, `UserSettings`, `ChatSession` 等） |
 ```
 
